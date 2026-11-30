@@ -1,4 +1,5 @@
-import { contestOpen, RULES_URL } from '../content';
+import { contestOpen } from '../content';
+import { rulesHref } from '../preview';
 import { NEWSLETTER_CONSENT } from '../config';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Camera, Check, ChevronLeft, ChevronRight, Copy, Share2, X } from 'lucide-react';
@@ -181,7 +182,7 @@ export function DoorModal({ door, email, preview, draft, entered, canPrev, canNe
             {c && (
               <div className="contest">
                 <div className="prize"><span>Výhra</span><b>{c.prize}</b></div>
-                <p className="rules">{c.rules} <a href={RULES_URL} target="_blank" rel="noreferrer">Úplná pravidla</a></p>
+                <p className="rules">{c.rules} <a href={rulesHref()} target="_blank" rel="noreferrer">Úplná pravidla</a></p>
                 {entered ? (
                   <div className="success" role="status"><Check size={26} /><div><strong>Jste v soutěži.</strong><span>Výherce oznámíme e-mailem. Držíme palce!</span></div></div>
                 ) : !open ? (
@@ -203,7 +204,7 @@ export function DoorModal({ door, email, preview, draft, entered, canPrev, canNe
                     )}
                     <label htmlFor="contact">Váš e-mail</label>
                     <input id="contact" name="contact" type="email" required maxLength={254} defaultValue={email} autoComplete="email" />
-                    <label className="check"><input type="checkbox" required /> <span>Souhlasím s <a href={RULES_URL} target="_blank" rel="noreferrer">pravidly soutěže</a> a se zpracováním osobních údajů{c.kind === 'photo' ? ', včetně zveřejnění fotky bez jména na webu a sociálních sítích Geek Hall' : ''}.</span></label>
+                    <label className="check"><input type="checkbox" required /> <span>Souhlasím s <a href={rulesHref()} target="_blank" rel="noreferrer">pravidly soutěže</a> a se zpracováním osobních údajů{c.kind === 'photo' ? ', včetně zveřejnění fotky bez jména na webu a sociálních sítích Geek Hall' : ''}.</span></label>
                     {formError && <div className="form-error" role="alert">{formError}</div>}
                     <button className="btn primary" disabled={busy || photoBusy}>{busy ? 'Odesílám…' : c.kind === 'email' ? 'Zapojit se do soutěže' : c.kind === 'photo' ? 'Odeslat fotku' : 'Odeslat tip'} <ArrowRight size={17} /></button>
                   </form>

@@ -23,7 +23,7 @@ export const OPERATOR = {
   email: 'info@geekhall.cz',
   phone: '+420 606 373 676',
 };
-export const RULES_URL = '?pravidla';
+export const RULES_URL = BASE + 'pravidla';
 export const PRIVACY_URL = SHOP + 'ochrana-osobnich-udaju/';
 export const CONTACT_URL = SHOP + 'kontakty/';
 

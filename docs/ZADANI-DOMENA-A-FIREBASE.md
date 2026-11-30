@@ -53,7 +53,7 @@ Důležité: Firebase projekt založte pod **firemním Google účtem Geek Hall*
 - [ ] `firestore.rules` jsou nasazená (Firebase Console → Firestore → Rules, vidíte ve funkci `isAdmin()` správný e-mail).
 - [ ] `CONTENT_MODE = 'live'`, na ostré doméně **nefunguje** `?kontrola` (musí zůstat zamčené).
 - [ ] Zamčená okénka se odemykají o půlnoci českého času. Před 1. 12. 2026 je vše zamčené.
-- [ ] Pravidla soutěží (`/?pravidla`) a sekce Soukromí v patičce odpovídají skutečnosti (provozovatel, kontakt, doba uložení).
+- [ ] Pravidla soutěží (`/pravidla`) a sekce Soukromí v patičce odpovídají skutečnosti (provozovatel, kontakt, doba uložení).
 - [ ] Všech 13 kódů funguje v košíku a platí jen na uvedené kategorie, v uvedeném rozmezí a do uvedeného data.
 
 ## E. Co po spuštění

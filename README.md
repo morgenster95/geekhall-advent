@@ -3,7 +3,7 @@
 Kopie adventního kalendáře Mobil Maják (Vite + React + TypeScript + Firebase) přepracovaná pro e-shop Geek Hall (geekhall.cz: logo, písmo Roboto, barvy a obrázky převzaté z webu).
 Princip a funkce jsou stejné: 24 okének odemykaných o půlnoci (Europe/Prague), přihlášení přes Google, kvízy a hry
 (kvíz, řazení přetahováním, typový test), 3 soutěže (e-mail / tip čísla / fotka) s uzávěrkami i ve `firestore.rules`,
-newsletterový souhlas (datum + znění), `/?admin` s exportem CSV, pravidla soutěží `/?pravidla`.
+newsletterový souhlas (datum + znění), `/?admin` s exportem CSV, pravidla soutěží `/pravidla`.
 Rozdíl: e-shop místo poboček – odměny jsou **slevové kódy `GEEK-…` do košíku** (seznam níže).
 
 ## Co je potřeba doplnit před spuštěním

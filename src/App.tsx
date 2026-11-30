@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Eye, Layers, LogIn, Share2, ShoppingCart, UserRound } from 'lucide-react';
-import { availableDay, BASE, CATEGORIES, CONTACT_URL, CONTEST_DAYS, contestOpen, doors as ALL_DOORS, OPERATOR, PRIVACY_URL, RULES_URL, SHOP } from './content';
-import { CONTENT_MODE, DEMO_MODE, PREVIEW_ENABLED, PREVIEW_KEY, PREVIEW_TOKEN_SHA256 } from './config';
+import { availableDay, BASE, CATEGORIES, CONTACT_URL, CONTEST_DAYS, contestOpen, doors as ALL_DOORS, OPERATOR, PRIVACY_URL, SHOP } from './content';
+import { CONTENT_MODE, DEMO_MODE, PREVIEW_ENABLED, PREVIEW_KEY } from './config';
+import { checkToken, params, rulesHref, simulatedDay } from './preview';
 import { backend } from './backend';
 import type { Door, Progress, User } from './types';
 import { DoorGrid, LABELS, STARS } from './components/DoorGrid';
@@ -15,29 +16,7 @@ const EVE = Date.parse('2026-12-24T00:00:00+01:00');
 const draft = CONTENT_MODE !== 'live';
 const SS = 'gh-';
 
-/**
- * Kontrolní režim pro schvalování: stačí odkaz ?kontrola (odemčená okénka a všech 24 karet otočených, nic se neukládá).
- * Starší tvar ?nahled=geekadvent odemkne okénka, s &vse k tomu i otočí karty. Parametry zůstávají v adrese,
- * takže odkaz lze zkopírovat z adresního řádku a poslat dál.
- */
-const params = (() => { try { return new URL(location.href).searchParams; } catch { return new URLSearchParams(); } })();
 const SHOW_ALL = PREVIEW_ENABLED && (params.has('kontrola') || (params.get('nahled') === PREVIEW_KEY && params.has('vse')));
-
-async function sha256Hex(text: string) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-/** Tajný odkaz s heslem (funguje i v ostré verzi): vrací 'open' (okénka odemčená), 'all' (i karty otočené) nebo 'none'. */
-async function checkToken(): Promise<'none' | 'open' | 'all'> {
-  if (!PREVIEW_TOKEN_SHA256 || !globalThis.crypto?.subtle) return 'none';
-  const k = params.get('kontrola') || '';
-  const n = params.get('nahled') || '';
-  try {
-    if (k && k !== PREVIEW_KEY && (await sha256Hex(k)) === PREVIEW_TOKEN_SHA256) return 'all';
-    if (n && n !== PREVIEW_KEY && (await sha256Hex(n)) === PREVIEW_TOKEN_SHA256) return params.has('vse') ? 'all' : 'open';
-  } catch { /* bez tajného odkazu */ }
-  return 'none';
-}
 
 function readPreview(): boolean {
   if (!PREVIEW_ENABLED) return false;
@@ -80,7 +59,7 @@ export default function App() {
   const guest = DEMO_MODE || preview;
   const [today, setToday] = useState(() => availableDay());
   // v náhledu lze zkusit i jiný „dnešek“: &dnes=5 (0 až 24), třeba pro vyzkoušení, že další okénko ještě nejde otevřít
-  const simDay = preview && /^\d{1,2}$/.test(params.get('dnes') || '') ? Math.min(24, Number(params.get('dnes'))) : null;
+  const simDay = preview ? simulatedDay() : null;
   const max = preview ? (simDay ?? 24) : today;
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
@@ -329,14 +308,14 @@ export default function App() {
               <h3>Adventní kalendář</h3>
               <ul>
                 <li><a href={SHOP} target="_blank" rel="noreferrer">E-shop Geek Hall</a></li>
-                <li><a href={RULES_URL} target="_blank" rel="noreferrer">Pravidla soutěží</a></li>
+                <li><a href={rulesHref()} target="_blank" rel="noreferrer">Pravidla soutěží</a></li>
                 <li><a href="#soukromi">Soukromí</a></li>
               </ul>
             </div>
           </div>
           <div id="soukromi" className="privacy">
             <h3>Soukromí</h3>
-            <p>Správcem osobních údajů je {OPERATOR.name} (Geek Hall), IČ {OPERATOR.ico}. Pro přihlášení a ukládání dat používáme službu Firebase (Google). Ukládáme váš e-mail a jméno z účtu Google, která okénka jste otevřeli, soutěžní odpovědi (u soutěže o nejlepší geek koutek i zaslanou fotku) a to, zda chcete dostávat novinky. Údaje slouží jen k provozu adventního kalendáře a vyhodnocení soutěží; e-mailem s novinkami vás oslovíme jen tehdy, pokud jste k tomu dali souhlas (odvolat ho můžete kdykoli v sekci Moje dárky). Údaje z kalendáře uchováváme do 31. 3. 2027 (soutěžní údaje 3 měsíce od vyhlášení výsledků), kontakty se souhlasem do jeho odvolání. Web nepoužívá analytické ani reklamní cookies. Více v <a href={PRIVACY_URL} target="_blank" rel="noreferrer">zásadách ochrany osobních údajů</a>.</p>
+            <p>Správcem osobních údajů je {OPERATOR.name} (Geek Hall), IČ {OPERATOR.ico}. Pro přihlášení a ukládání dat používáme službu Firebase (Google). Ukládáme váš e-mail a jméno z účtu Google, která okénka jste otevřeli, soutěžní odpovědi (včetně případné zaslané fotografie) a to, zda chcete dostávat novinky. Údaje slouží jen k provozu adventního kalendáře a vyhodnocení soutěží; e-mailem s novinkami vás oslovíme jen tehdy, pokud jste k tomu dali souhlas (odvolat ho můžete kdykoli v sekci Moje karty). Údaje z kalendáře uchováváme do 31. 3. 2027 (soutěžní údaje 3 měsíce od vyhlášení výsledků), kontakty se souhlasem do jeho odvolání. Web nepoužívá analytické ani reklamní cookies. Více v <a href={PRIVACY_URL} target="_blank" rel="noreferrer">zásadách ochrany osobních údajů</a>.</p>
           </div>
           <small>© 2026 Geek Hall · Provozovatel: {OPERATOR.name}, {OPERATOR.address}, IČ {OPERATOR.ico} · Okénka se odemykají o půlnoci (Europe/Prague)</small>
         </div>
