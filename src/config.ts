@@ -44,7 +44,7 @@ export const DEMO_MODE = false;
  * Stejný seznam MUSÍ být i ve firestore.rules (funkce isAdmin), jinak databáze data nevydá.
  */
 export const ADMIN_EMAILS: string[] = [
-  'databali4market@gmail.com',
+  'lekesd@gmail.com',
 ];
 
 /**

@@ -33,7 +33,7 @@ Důležité: Firebase projekt založte pod **firemním Google účtem Geek Hall*
 
 1. **Konfigurace** v `src/config.ts`:
    - `FIREBASE` doplnit z kroku B3. Pro `authDomain` ponechte výchozí `<projectId>.firebaseapp.com`. Přihlášení oknem funguje i na vlastní doméně. Kdyby se na iPhonu přihlášení zacyklilo, nastavte `authDomain: 'advent.geekhall.cz'` a v Google Cloud Console → *APIs & Services → Credentials → OAuth 2.0 Client (Web, vytvořil Firebase)* přidejte do *Authorized redirect URIs* adresu `https://advent.geekhall.cz/__/auth/handler`.
-   - `ADMIN_EMAILS` nastavit na e-mail správce (krok B8). **Stejný e-mail musí být ve `firestore.rules` ve funkci `isAdmin()`.** Teď je v obou souborech dočasně e-mail z původní šablony, nutno nahradit.
+   - `ADMIN_EMAILS` nastavit na e-mail správce (krok B8). **Stejný e-mail musí být ve `firestore.rules` ve funkci `isAdmin()`.** Nastaveno na lekesd@gmail.com (správce Geek Hall) v obou souborech.
    - `CONTENT_MODE` přepnout z `'draft'` na `'live'` až těsně před spuštěním (zmizí poznámky „k potvrzení“ a **vypnou se kontrolní odkazy `?kontrola` a `?nahled`**, takže si nikdo nemůže předčasně odemknout slevové kódy).
    - `DEMO_MODE` musí zůstat `false`.
 2. **Provozovatel** v `src/content.ts` (`OPERATOR`): firma Svět karet s.r.o., IČO 11858770 a adresa prodejny jsou doplněny z webu. **Ověřit sídlo a doplnit DIČ.** Zkontrolovat odkazy na obchodní podmínky a ochranu osobních údajů (v kalendáři vedou na geekhall.cz).
