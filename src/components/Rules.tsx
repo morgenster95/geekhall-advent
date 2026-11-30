@@ -33,7 +33,7 @@ export function Rules() {
         <h2>Společná pravidla (platí pro všechny soutěže v kalendáři)</h2>
 
         <h3>Pořadatel</h3>
-        <p>Pořadatelem a organizátorem soutěží je společnost <b>{OPERATOR.name}</b>, IČ: {OPERATOR.ico}, adresa: {OPERATOR.address}, provozovatel e-shopu Geek Hall (<a href={SHOP} target="_blank" rel="noreferrer">geekhall.cz</a>), která je také příslibujícím a poskytovatelem výher (dále jen „pořadatel“).</p>
+        <p>Pořadatelem a organizátorem soutěží je společnost <b>{OPERATOR.name}</b>, IČ: {OPERATOR.ico}, se sídlem {OPERATOR.address}, {OPERATOR.register}, provozovatel e-shopu Geek Hall (<a href={SHOP} target="_blank" rel="noreferrer">geekhall.cz</a>), která je také příslibujícím a poskytovatelem výher (dále jen „pořadatel“).</p>
 
         <h3>Doba konání</h3>
         <p>Kalendář běží od 1. 12. 2026 do 24. 12. 2026. Konkrétní lhůty pro přihlášení do jednotlivých soutěží jsou uvedeny u každé z nich níže. Přihlášky odeslané po uzávěrce se nezapočítávají.</p>
@@ -44,7 +44,7 @@ export function Rules() {
         <h3>Podmínky účasti</h3>
         <ul>
           <li>Účast je zdarma a <b>není podmíněna nákupem</b> ani jinou protihodnotou.</li>
-          <li>Do každé soutěže se může jeden účastník zapojit jen jednou, a to přihlášením přes svůj Google účet a platným kontaktním e-mailem.</li>
+          <li>Do každé soutěže se může jeden účastník zapojit jen jednou, a to po přihlášení (Google účtem nebo odkazem z e-mailu) a s platným kontaktním e-mailem.</li>
           <li>Jeden účastník může ze všech soutěží v kalendáři získat nejvýše jednu výhru. Pokud by vyhrál víc soutěží, výhra z dřívější soutěže zůstává a v další soutěži se losuje či vyhlašuje další pořadí.</li>
           <li>Je zakázáno používat více účtů, automatizované nástroje nebo jiný nepoctivý postup. Takový účastník bude z soutěže vyloučen.</li>
         </ul>
@@ -72,8 +72,8 @@ export function Rules() {
 
         <h3>Osobní údaje</h3>
         <ul>
-          <li><b>Správce:</b> {OPERATOR.name}, IČ: {OPERATOR.ico}, adresa: {OPERATOR.address}, kontakt: <a href={'mailto:' + OPERATOR.email}>{OPERATOR.email}</a>.</li>
-          <li><b>Jaké údaje:</b> e-mail a jméno z Google účtu, kontaktní e-mail z přihlášky, soutěžní odpověď a případný obsah, který do soutěže zašlete, a u výherce údaje potřebné k předání výhry.</li>
+          <li><b>Správce:</b> {OPERATOR.name}, IČ: {OPERATOR.ico}, se sídlem {OPERATOR.address}, {OPERATOR.register}, kontakt: <a href={'mailto:' + OPERATOR.email}>{OPERATOR.email}</a>.</li>
+          <li><b>Jaké údaje:</b> e-mail (při přihlášení přes Google i jméno z účtu), kontaktní e-mail z přihlášky, soutěžní odpověď a případný obsah, který do soutěže zašlete, a u výherce údaje potřebné k předání výhry.</li>
           <li><b>Proč a na jakém základě:</b> k organizaci soutěže, vyhodnocení, kontaktování výherců a předání výher (plnění veřejného příslibu a oprávněný zájem pořadatele na řádném průběhu soutěže), k vedení účetnictví a daní tam, kde to vyžaduje zákon, a ke zveřejnění výsledků (oprávněný zájem). E-mail pro zasílání novinek zpracováváme jen na základě samostatného souhlasu, který lze kdykoli odvolat.</li>
           <li><b>Jak dlouho:</b> údaje ze soutěží uchováváme po dobu 3 měsíců od vyhlášení výsledků, u výherců po dobu nezbytnou k předání výhry a splnění zákonných povinností. Údaje z kalendáře (otevřená okénka) do 31. 3. 2027, kontakty se souhlasem do jeho odvolání.</li>
           <li><b>Komu předáváme:</b> údaje zpracovává pro pořadatele jako zpracovatel společnost Google (služba Firebase: přihlášení, databáze a hosting). Dalším osobám údaje nepředáváme.</li>

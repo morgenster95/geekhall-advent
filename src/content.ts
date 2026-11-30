@@ -14,15 +14,17 @@ export const BASE = import.meta.env.BASE_URL;
 export const SHOP = 'https://geekhall.cz/';
 const IMG = BASE + 'img/';
 
-/** Provozovatel kalendáře a pořadatel soutěží. Údaje převzaty z patičky geekhall.cz (© Svět karet s.r.o., IČO 11858770, prodejna v Hodoníně) – ověřit sídlo a doplnit DIČ. */
+/** Provozovatel kalendáře a pořadatel soutěží (údaje od zadavatele). Sídlo je pouze fakturační adresa, osobní odběr tam není možný. */
 export const OPERATOR = {
   name: 'Svět karet s.r.o.',
-  address: 'Dolní Valy 3940/2, 695 01 Hodonín',
+  address: 'Hlavní 66/29, 696 04 Svatobořice-Mistřín',
   ico: '11858770',
-  dic: 'DOPLNIT',
+  register: 'zapsaná v obchodním rejstříku vedeném Krajským soudem v Brně, oddíl C, vložka 124865',
   email: 'info@geekhall.cz',
   phone: '+420 606 373 676',
 };
+/** Kamenná prodejna Geek Hall (uvedena na geekhall.cz); sídlo firmy slouží jen k fakturaci. */
+export const STORE_ADDRESS = 'Dolní Valy 3940/2, 695 01 Hodonín';
 export const RULES_URL = BASE + 'pravidla';
 export const PRIVACY_URL = SHOP + 'ochrana-osobnich-udaju/';
 export const CONTACT_URL = SHOP + 'kontakty/';

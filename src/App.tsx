@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Eye, Layers, LogIn, Share2, ShoppingCart, UserRound } from 'lucide-react';
-import { availableDay, BASE, CATEGORIES, CONTACT_URL, CONTEST_DAYS, contestOpen, doors as ALL_DOORS, OPERATOR, PRIVACY_URL, SHOP } from './content';
+import { availableDay, BASE, CATEGORIES, CONTACT_URL, CONTEST_DAYS, contestOpen, doors as ALL_DOORS, OPERATOR, PRIVACY_URL, STORE_ADDRESS, SHOP } from './content';
 import { CONTENT_MODE, DEMO_MODE, PREVIEW_ENABLED, PREVIEW_KEY } from './config';
 import { checkToken, params, rulesHref, simulatedDay } from './preview';
 import { backend } from './backend';
@@ -289,7 +289,8 @@ export default function App() {
               <h3>Kontakt</h3>
               <p><a href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a></p>
               <p><a href="tel:+420606373676">{OPERATOR.phone}</a></p>
-              <p className="footer-addr"><b>Geek Hall</b> prodejna:<br />{OPERATOR.address}<br />IČO: {OPERATOR.ico}</p>
+              <p className="footer-addr"><b>Geek Hall</b> prodejna:<br />{STORE_ADDRESS}</p>
+              <p className="footer-addr"><b>{OPERATOR.name}</b><br />sídlo (pouze fakturační adresa, osobní odběr není možný):<br />{OPERATOR.address}<br />IČO: {OPERATOR.ico}</p>
             </div>
             <div>
               <h3>K nákupu</h3>
@@ -316,9 +317,9 @@ export default function App() {
           </div>
           <div id="soukromi" className="privacy">
             <h3>Soukromí</h3>
-            <p>Správcem osobních údajů je {OPERATOR.name} (Geek Hall), IČ {OPERATOR.ico}. Pro přihlášení a ukládání dat používáme službu Firebase (Google). Ukládáme váš e-mail a jméno z účtu Google, která okénka jste otevřeli, soutěžní odpovědi (včetně případné zaslané fotografie) a to, zda chcete dostávat novinky. Údaje slouží jen k provozu adventního kalendáře a vyhodnocení soutěží; e-mailem s novinkami vás oslovíme jen tehdy, pokud jste k tomu dali souhlas (odvolat ho můžete kdykoli v sekci Moje karty). Údaje z kalendáře uchováváme do 31. 3. 2027 (soutěžní údaje 3 měsíce od vyhlášení výsledků), kontakty se souhlasem do jeho odvolání. Web nepoužívá analytické ani reklamní cookies. Více v <a href={PRIVACY_URL} target="_blank" rel="noreferrer">zásadách ochrany osobních údajů</a>.</p>
+            <p>Správcem osobních údajů je {OPERATOR.name} (Geek Hall), IČ {OPERATOR.ico}. Pro přihlášení (Google nebo odkaz z e-mailu) a ukládání dat používáme službu Firebase (Google). Ukládáme váš e-mail (při přihlášení přes Google i jméno z účtu), která okénka jste otevřeli, soutěžní odpovědi (včetně případné zaslané fotografie) a to, zda chcete dostávat novinky. Údaje slouží jen k provozu adventního kalendáře a vyhodnocení soutěží; e-mailem s novinkami vás oslovíme jen tehdy, pokud jste k tomu dali souhlas (odvolat ho můžete kdykoli v sekci Moje karty). Údaje z kalendáře uchováváme do 31. 3. 2027 (soutěžní údaje 3 měsíce od vyhlášení výsledků), kontakty se souhlasem do jeho odvolání. Web nepoužívá analytické ani reklamní cookies. Více v <a href={PRIVACY_URL} target="_blank" rel="noreferrer">zásadách ochrany osobních údajů</a>.</p>
           </div>
-          <small>© 2026 Geek Hall · Provozovatel: {OPERATOR.name}, {OPERATOR.address}, IČ {OPERATOR.ico} · Okénka se odemykají o půlnoci (Europe/Prague)</small>
+          <small>© 2026 Geek Hall · Provozovatel: {OPERATOR.name}, se sídlem {OPERATOR.address}, IČ {OPERATOR.ico}, {OPERATOR.register} · Okénka se odemykají o půlnoci (Europe/Prague)</small>
         </div>
       </footer>
 

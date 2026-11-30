@@ -36,7 +36,7 @@ Důležité: Firebase projekt založte pod **firemním Google účtem Geek Hall*
    - `ADMIN_EMAILS` nastavit na e-mail správce (krok B8). **Stejný e-mail musí být ve `firestore.rules` ve funkci `isAdmin()`.** Nastaveno na lekesd@gmail.com (správce Geek Hall) v obou souborech.
    - `CONTENT_MODE` se **nepřepisuje ručně**. Větev `produkce` se vždy sestaví v ostrém režimu (`VITE_CONTENT_MODE=live`): zmizí poznámky „k potvrzení“ a **vypnou se kontrolní odkazy `?kontrola` a `?nahled`**, takže si nikdo nemůže předčasně odemknout slevové kódy. Přesnou ostrou verzi lze předem vyzkoušet ručním spuštěním workflow „Nasazení na Firebase“ se zaškrtnutou „zkouška“ (zkušební kanál `final`).
    - `DEMO_MODE` musí zůstat `false`.
-2. **Provozovatel** v `src/content.ts` (`OPERATOR`): firma Svět karet s.r.o., IČO 11858770 a adresa prodejny jsou doplněny z webu. **Ověřit sídlo a doplnit DIČ.** Zkontrolovat odkazy na obchodní podmínky a ochranu osobních údajů (v kalendáři vedou na geekhall.cz).
+2. **Provozovatel** v `src/content.ts` (`OPERATOR`): doplněno od zadavatele: Svět karet s.r.o., IČ 11858770, sídlo Hlavní 66/29, 696 04 Svatobořice-Mistřín (pouze fakturační adresa, osobní odběr není možný), zapsaná u Krajského soudu v Brně, oddíl C, vložka 124865. Adresa kamenné prodejny (`STORE_ADDRESS`) je zvlášť. DIČ se v kalendáři nezobrazuje. Zkontrolovat odkazy na obchodní podmínky a ochranu osobních údajů (v kalendáři vedou na geekhall.cz).
 3. **GitHub** (Settings → Secrets and variables → Actions):
    - secret `FIREBASE_SERVICE_ACCOUNT` = obsah JSON klíče z kroku B7,
    - volitelně proměnná `FIREBASE_PROJECT_ID`, pokud se ID liší od `geekhall-advent`.
