@@ -184,7 +184,7 @@ export default function App() {
           </nav>
         </div>
       </header>
-      <div className="mainnav"><div className="wrap">{CATEGORIES.map((c) => <a key={c.url} href={c.url}>{c.label}</a>)}<a className="sale" href={SHOP + 'akce/'}>Akce</a><span className="here">Adventní kalendář</span></div></div>
+      <div className="mainnav"><div className="wrap">{CATEGORIES.map((c) => <a key={c.url} href={c.url}>{c.label}</a>)}<a className="sale" href={SHOP + 'stitek-produktu/akce/'}>Akce</a><span className="here">Adventní kalendář</span></div></div>
 
       {/* ------------------------------------------------------------- HERO */}
       <section className="hero">
