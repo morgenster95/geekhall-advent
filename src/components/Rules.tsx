@@ -1,9 +1,12 @@
 /**
  * Pravidla soutěží adventního kalendáře: stránka /?pravidla
- * Znění je návrh – před spuštěním ho ověřte (pořadatel, ceny, termíny).
+ * Znění vychází z pravidel obdobné soutěže a je upravené pro Geek Hall. Před ostrým spuštěním ho má schválit pořadatel
+ * (nejlépe i právník): zejména věk, jedna výhra na osobu, zveřejnění jména výherce a lhůty.
  */
-import { OPERATOR, PRIVACY_URL } from '../content';
+import { OPERATOR, PRIVACY_URL, SHOP } from '../content';
 import { Logo } from './Decor';
+
+const PUBLISHED = '30. 11. 2026';
 
 export function Rules() {
   return (
@@ -11,36 +14,64 @@ export function Rules() {
       <article className="rules-card">
         <a href="./" className="rules-logo"><Logo /></a>
         <h1>Pravidla soutěží Adventního kalendáře Geek Hall 2026</h1>
+        <p className="muted">Tento dokument obsahuje úplná pravidla tří soutěží („soutěže“), které jsou součástí adventního kalendáře Geek Hall 2026 („kalendář“). Než se zapojíte, přečtěte si je prosím pozorně. Odesláním přihlášky do soutěže s nimi vyjadřujete souhlas.</p>
 
         <h2>Společná pravidla (platí pro všechny 3 soutěže)</h2>
 
         <h3>Pořadatel</h3>
-        <p>Pořadatelem soutěží v adventním kalendáři Geek Hall je společnost <b>{OPERATOR.name}</b>, se sídlem {OPERATOR.address}, IČ: {OPERATOR.ico} (dále jen „pořadatel“).</p>
+        <p>Pořadatelem a organizátorem soutěží je společnost <b>{OPERATOR.name}</b>, IČ: {OPERATOR.ico}, adresa: {OPERATOR.address}, provozovatel e-shopu Geek Hall (<a href={SHOP} target="_blank" rel="noreferrer">geekhall.cz</a>), která je také příslibujícím a poskytovatelem výher (dále jen „pořadatel“).</p>
 
-        <h3>Kdo se může zapojit</h3>
-        <p>Soutěží se může zúčastnit fyzická osoba starší 18 let s doručovací adresou v České republice. Ze soutěží jsou vyloučeni zaměstnanci pořadatele a jejich blízké osoby.</p>
+        <h3>Doba konání</h3>
+        <p>Kalendář běží od 1. 12. 2026 do 24. 12. 2026. Konkrétní lhůty pro přihlášení do jednotlivých soutěží jsou uvedeny u každé z nich níže. Přihlášky odeslané po uzávěrce se nezapočítávají.</p>
+
+        <h3>Kdo se může zúčastnit</h3>
+        <p>Soutěže se může zúčastnit fyzická osoba, která je v den odeslání přihlášky starší 18 let a má doručovací adresu v České republice. Ze soutěží jsou vyloučeni zaměstnanci pořadatele, osoby jim blízké (ve smyslu § 22 zákona č. 89/2012 Sb., občanského zákoníku) a osoby, které se na přípravě nebo organizaci soutěží přímo či nepřímo podílejí.</p>
 
         <h3>Podmínky účasti</h3>
-        <p>Účast je zdarma a není podmíněna nákupem. Do každé soutěže se může jeden účastník zapojit jen jednou, s jednou e-mailovou adresou. Odesláním přihlášky účastník souhlasí s těmito pravidly.</p>
+        <ul>
+          <li>Účast je zdarma a <b>není podmíněna nákupem</b> ani jinou protihodnotou.</li>
+          <li>Do každé soutěže se může jeden účastník zapojit jen jednou, a to přihlášením přes svůj Google účet a platným kontaktním e-mailem.</li>
+          <li>Jeden účastník může ze všech tří soutěží získat nejvýše jednu výhru. Pokud by vyhrál víc soutěží, výhra z dřívější soutěže zůstává a v další soutěži se losuje či vyhlašuje další pořadí.</li>
+          <li>Je zakázáno používat více účtů, automatizované nástroje nebo jiný nepoctivý postup. Takový účastník bude z soutěže vyloučen.</li>
+        </ul>
 
-        <h3>Kontakt s výhercem</h3>
-        <p>Výherce pořadatel kontaktuje e-mailem uvedeným v přihlášce. Pokud výherce neodpoví do 3 dnů, výhra propadá a pořadatel stejným způsobem určí náhradního výherce.</p>
+        <h3>Určení a kontaktování výherce</h3>
+        <ul>
+          <li>Výherce pořadatel kontaktuje e-mailem uvedeným v přihlášce <b>nejpozději do 7 dnů po ukončení dané soutěže</b>.</li>
+          <li>Výherce potvrdí přijetí výhry odpovědí na e-mail do 7 dnů od jeho odeslání. Pokud se neozve, nebo výhru odmítne, výhra propadá a pořadatel stejným způsobem osloví náhradního výherce.</li>
+          <li>Výsledky mohou být zveřejněny na webu a sociálních sítích Geek Hall (viz Zveřejnění jména výherce).</li>
+        </ul>
 
-        <h3>Výhra</h3>
-        <p>Výhru nelze vyměnit za peníze ani za jiné plnění. Výhru pořadatel zašle výherci e-mailem (poukaz) nebo po dohodě poštou.</p>
+        <h3>Výhry a jejich předání</h3>
+        <ul>
+          <li>Výhrou je dárkový poukaz do e-shopu Geek Hall v uvedené hodnotě. Poukaz odešleme výherci e-mailem <b>nejpozději do 14 dnů</b> od vyhlášení výherce.</li>
+          <li>Poukaz je platný do 31. 1. 2027, nelze jej vyplatit v penězích ani vyměnit za jiné plnění a je určen k nákupu v e-shopu Geek Hall (geekhall.cz).</li>
+          <li>Výherce není povinen výhru přijmout. Na výhru není právní nárok a nelze ji vymáhat soudní cestou.</li>
+          <li>Pořadatel může výhru nahradit plněním obdobného typu a hodnoty.</li>
+        </ul>
+
+        <h3>Zveřejnění jména výherce</h3>
+        <p>Účastí v soutěži výherce souhlasí s tím, že pořadatel může na webu a sociálních sítích Geek Hall zveřejnit jeho jméno a první písmeno příjmení (bez dalších údajů). Pokud si zveřejnění nepřeje, stačí to napsat na <a href={'mailto:' + OPERATOR.email}>{OPERATOR.email}</a> a jméno se neuvede. Výjimkou je fotografie v soutěži o nejlepší geek koutek, u níž platí zvláštní souhlas uvedený níže.</p>
+
+        <h3>Oprávnění pořadatele</h3>
+        <p>Pořadatel může kdykoli změnit pravidla, soutěž prodloužit, předčasně ukončit nebo zrušit, a to zveřejněním změny na této stránce. Může vyloučit účastníka, který porušuje pravidla nebo jedná nepoctivě. Soutěže mají povahu veřejného příslibu odměny ve smyslu § 2884 a násl. občanského zákoníku a řídí se českým právem.</p>
 
         <h3>Osobní údaje</h3>
-        <p>Pořadatel jako správce zpracovává e-mail účastníka (u soutěže o nejlepší geek koutek také zaslanou fotografii) za účelem organizace soutěže a kontaktování výherce, a to po dobu 3 měsíců od vyhlášení výsledků. Údaje nepředává dalším osobám. Účastník má právo na přístup ke svým údajům, jejich opravu, výmaz a omezení zpracování a může podat stížnost u Úřadu pro ochranu osobních údajů. Kontakt: <a href={'mailto:' + OPERATOR.email}>{OPERATOR.email}</a>. Více v <a href={PRIVACY_URL} target="_blank" rel="noreferrer">zásadách ochrany osobních údajů</a>.</p>
-
-        <h3>Ostatní</h3>
-        <p>Pořadatel může soutěž změnit nebo zrušit a vyloučit účastníka, který porušuje pravidla nebo jedná nepoctivě. Výhru nelze vymáhat soudní cestou. Dotazy k soutěžím: <a href={'mailto:' + OPERATOR.email}>{OPERATOR.email}</a>.</p>
+        <ul>
+          <li><b>Správce:</b> {OPERATOR.name}, IČ: {OPERATOR.ico}, adresa: {OPERATOR.address}, kontakt: <a href={'mailto:' + OPERATOR.email}>{OPERATOR.email}</a>.</li>
+          <li><b>Jaké údaje:</b> e-mail a jméno z Google účtu, kontaktní e-mail z přihlášky, odpověď v soutěži (tip čísla, u soutěže o nejlepší geek koutek také zaslaná fotografie) a u výherce údaje potřebné k předání výhry.</li>
+          <li><b>Proč a na jakém základě:</b> k organizaci soutěže, vyhodnocení, kontaktování výherců a předání výher (plnění veřejného příslibu a oprávněný zájem pořadatele na řádném průběhu soutěže), k vedení účetnictví a daní tam, kde to vyžaduje zákon, a ke zveřejnění výsledků (oprávněný zájem). E-mail pro zasílání novinek zpracováváme jen na základě samostatného souhlasu, který lze kdykoli odvolat.</li>
+          <li><b>Jak dlouho:</b> údaje ze soutěží uchováváme po dobu 3 měsíců od vyhlášení výsledků, u výherců po dobu nezbytnou k předání výhry a splnění zákonných povinností. Údaje z kalendáře (otevřená okénka) do 31. 3. 2027, kontakty se souhlasem do jeho odvolání.</li>
+          <li><b>Komu předáváme:</b> údaje zpracovává pro pořadatele jako zpracovatel společnost Google (služba Firebase: přihlášení, databáze a hosting). Dalším osobám údaje nepředáváme.</li>
+          <li><b>Vaše práva:</b> právo na přístup, opravu, výmaz, omezení zpracování, přenositelnost a právo vznést námitku proti zpracování na základě oprávněného zájmu. Máte také právo podat stížnost u Úřadu pro ochranu osobních údajů (<a href="https://www.uoou.cz" target="_blank" rel="noreferrer">www.uoou.cz</a>). Svá práva uplatníte na <a href={'mailto:' + OPERATOR.email}>{OPERATOR.email}</a>. Více v <a href={PRIVACY_URL} target="_blank" rel="noreferrer">zásadách ochrany osobních údajů</a>.</li>
+        </ul>
 
         <h2>Soutěž o poukaz v hodnotě 3 000 Kč (okénko 5. 12.)</h2>
         <ul>
           <li><b>Doba konání:</b> od 5. 12. 2026 do 23. 12. 2026 do 23:59.</li>
           <li><b>Jak se zapojit:</b> v okénku 5. 12. adventního kalendáře vyplnit e-mail a potvrdit souhlas s pravidly.</li>
-          <li><b>Výhra:</b> 1× dárkový poukaz do e-shopu Geek Hall v hodnotě 3 000 Kč.</li>
-          <li><b>Výběr výherce:</b> výherce vylosujeme náhodně ze všech platných přihlášek 24. 12. 2026 a týž den mu pošleme e-mail.</li>
+          <li><b>Výhra:</b> 1× dárkový poukaz do e-shopu Geek Hall v hodnotě 3 000 Kč, platný do 31. 1. 2027.</li>
+          <li><b>Výběr výherce:</b> výherce vylosujeme náhodně ze všech platných přihlášek 24. 12. 2026 a téhož dne mu pošleme e-mail. O losování pořizujeme protokol.</li>
         </ul>
 
         <h2>Soutěž Kolik balíčků jsme letos odeslali? (okénko 13. 12.)</h2>
@@ -55,14 +86,17 @@ export function Rules() {
         <h2>Soutěž o nejlepší geek koutek (okénko 19. 12.)</h2>
         <ul>
           <li><b>Doba konání:</b> od 19. 12. 2026 do 22. 12. 2026 do 23:59.</li>
-          <li><b>Jak se zapojit:</b> v okénku 19. 12. adventního kalendáře nahrát fotografii vlastního geek koutku, vyplnit e-mail a potvrdit souhlas s pravidly. Fotografie musí být vlastní a neupravená.</li>
+          <li><b>Jak se zapojit:</b> v okénku 19. 12. adventního kalendáře nahrát fotografii vlastního geek koutku, vyplnit e-mail a potvrdit souhlas s pravidly. Fotografie musí být vlastní a neupravená a nesmí zobrazovat osoby bez jejich souhlasu.</li>
           <li><b>Výhra:</b> 1× dárkový poukaz do e-shopu Geek Hall v hodnotě 2 000 Kč, platný do 31. 1. 2027.</li>
           <li><b>Výběr výherce:</b> výherce vybere komise pořadatele podle toho, který koutek je nejoriginálnější.</li>
-          <li><b>Fotografie:</b> účastník uděluje pořadateli bezplatný a nevýhradní souhlas se zveřejněním zaslané fotografie bez uvedení jména na webu a sociálních sítích Geek Hall.</li>
+          <li><b>Fotografie:</b> účastník uděluje pořadateli bezplatný a nevýhradní souhlas se zveřejněním zaslané fotografie bez uvedení jména na webu a sociálních sítích Geek Hall, a to nejdéle po dobu 3 let od ukončení kalendáře. Souhlas lze odvolat e-mailem na adrese {OPERATOR.email}, fotografie pak bude odstraněna.</li>
           <li><b>Vyhlášení:</b> výherce vyhlásíme 23. 12. 2026 a pošleme mu e-mail.</li>
         </ul>
 
-        <p className="muted">Platné od 1. 12. 2026.</p>
+        <h2>Slevové kódy v kalendáři (nejde o soutěž)</h2>
+        <p>Slevové kódy, které najdete v okénkách kalendáře, nejsou součástí soutěží. Uplatníte je zadáním v košíku e-shopu Geek Hall. U každého kódu je uvedena platnost, kategorie zboží, na kterou se sleva vztahuje, minimální nákup a případně maximální hodnota objednávky. Sleva se počítá jen z produktů v uvedené kategorii, pokud není u kódu uvedeno jinak. Dále se uplatňují obchodní podmínky e-shopu (<a href={SHOP + 'obchodni-podminky/'} target="_blank" rel="noreferrer">geekhall.cz/obchodni-podminky</a>).</p>
+
+        <p className="muted">Pravidla jsou platná od 1. 12. 2026. Zveřejněno: {PUBLISHED}. Dotazy k soutěžím: <a href={'mailto:' + OPERATOR.email}>{OPERATOR.email}</a>.</p>
         <a href="./" className="btn primary">Zpět do kalendáře</a>
       </article>
     </main>
