@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Eye, Layers, LogIn, Share2, ShoppingCart, UserRound } from 'lucide-react';
 import { availableDay, BASE, CATEGORIES, CONTACT_URL, CONTEST_DAYS, contestOpen, doors as ALL_DOORS, OPERATOR, PRIVACY_URL, RULES_URL, SHOP } from './content';
-import { CONTENT_MODE, DEMO_MODE, PREVIEW_ENABLED, PREVIEW_KEY } from './config';
+import { CONTENT_MODE, DEMO_MODE, PREVIEW_ENABLED, PREVIEW_KEY, PREVIEW_TOKEN_SHA256 } from './config';
 import { backend } from './backend';
 import type { Door, Progress, User } from './types';
 import { DoorGrid, LABELS, STARS } from './components/DoorGrid';
@@ -22,6 +22,22 @@ const SS = 'gh-';
  */
 const params = (() => { try { return new URL(location.href).searchParams; } catch { return new URLSearchParams(); } })();
 const SHOW_ALL = PREVIEW_ENABLED && (params.has('kontrola') || (params.get('nahled') === PREVIEW_KEY && params.has('vse')));
+
+async function sha256Hex(text: string) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+/** Tajný odkaz s heslem (funguje i v ostré verzi): vrací 'open' (okénka odemčená), 'all' (i karty otočené) nebo 'none'. */
+async function checkToken(): Promise<'none' | 'open' | 'all'> {
+  if (!PREVIEW_TOKEN_SHA256 || !globalThis.crypto?.subtle) return 'none';
+  const k = params.get('kontrola') || '';
+  const n = params.get('nahled') || '';
+  try {
+    if (k && k !== PREVIEW_KEY && (await sha256Hex(k)) === PREVIEW_TOKEN_SHA256) return 'all';
+    if (n && n !== PREVIEW_KEY && (await sha256Hex(n)) === PREVIEW_TOKEN_SHA256) return params.has('vse') ? 'all' : 'open';
+  } catch { /* bez tajného odkazu */ }
+  return 'none';
+}
 
 function readPreview(): boolean {
   if (!PREVIEW_ENABLED) return false;
@@ -54,6 +70,12 @@ function saveGuest(p: Progress) { try { localStorage.setItem(GUEST_KEY, JSON.str
 
 export default function App() {
   const [preview, setPreview] = useState(() => DEMO_MODE || readPreview());
+  const [showAll, setShowAll] = useState(SHOW_ALL);
+  useEffect(() => {
+    let off = false;
+    void checkToken().then((r) => { if (off || r === 'none') return; setPreview(true); if (r === 'all') setShowAll(true); });
+    return () => { off = true; };
+  }, []);
   /** bez přihlášení: ukázková verze nebo náhled (?nahled=…) – postup se ukládá jen v prohlížeči */
   const guest = DEMO_MODE || preview;
   const [today, setToday] = useState(() => availableDay());
@@ -92,17 +114,17 @@ export default function App() {
 
   const openedMap = useMemo(() => {
     const m = new Map<number, Door['type']>();
-    if (SHOW_ALL) { for (const d of ALL_DOORS) m.set(d.day, d.type); return m; }
+    if (showAll) { for (const d of ALL_DOORS) m.set(d.day, d.type); return m; }
     for (const d of Object.keys(progress.opened).map(Number)) if (d <= max) m.set(d, ALL_DOORS[d - 1]?.type);
     return m;
-  }, [progress.opened, max]);
+  }, [progress.opened, max, showAll]);
   const openedDoors = useMemo(() => ALL_DOORS.filter((d) => openedMap.has(d.day)), [openedMap]);
 
   const openDoor = useCallback(async (day: number, el?: HTMLElement) => {
     if (el) trigger.current = el;
     if (day > max) { notify(`Okénko ${day} se odemkne ${day}. prosince o půlnoci.`); return; }
     if (!user && !guest) { setLogin({ open: true, reason: 'Přihlaste se a otevřete okénko', pendingDay: day }); return; }
-    if (!progress.opened[day] && !SHOW_ALL) {
+    if (!progress.opened[day] && !showAll) {
       setOpening(day);
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => setBurst((b) => b + 1), 1500);
       await new Promise((r) => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2700));
@@ -113,7 +135,7 @@ export default function App() {
     }
     setModalDay(day);
     const url = new URL(location.href); url.searchParams.set('den', String(day)); history.replaceState(null, '', url);
-  }, [max, user, progress.opened, preview, notify]);
+  }, [max, user, progress.opened, preview, showAll, notify]);
 
   useEffect(() => {
     if (user && login.pendingDay && !login.open) { const d = login.pendingDay; setLogin({ open: false }); void openDoor(d); }
@@ -149,7 +171,7 @@ export default function App() {
 
   const door = modalDay ? ALL_DOORS[modalDay - 1] : null;
   const openedCount = openedMap.size;
-  const status = SHOW_ALL ? 'Kontrolní režim – všech 24 karet je otočených'
+  const status = showAll ? 'Kontrolní režim – všech 24 karet je otočených'
     : preview ? 'Režim náhledu – všechna okénka jsou odemčená'
     : max === 0 ? 'První okénko se odemkne 1. prosince o půlnoci'
     : max >= 24 ? 'Všechna okénka jsou odemčená. Veselé Vánoce!'

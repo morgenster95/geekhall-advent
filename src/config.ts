@@ -34,6 +34,16 @@ export const PREVIEW_KEY = 'geekadvent';
  */
 export const PREVIEW_ENABLED = (CONTENT_MODE as string) !== 'live' || import.meta.env.VITE_ALLOW_PREVIEW === 'true';
 
+/**
+ * Tajný testovací odkaz, který funguje i v ostré verzi. V repozitáři je jen otisk (SHA-256) hesla, heslo znají jen testeři.
+ *   ?nahled=HESLO         všechna okénka odemčená, boostery zavřené (zkouška trhání)
+ *   ?nahled=HESLO&vse     totéž, ale všech 24 karet rovnou otočených
+ *   ?kontrola=HESLO       všech 24 karet otočených
+ * Zrušení nebo výměna hesla: vyměňte tento otisk (postup v README, sekce Odkazy pro kontrolu). Prázdný řetězec = vypnuto.
+ * Poznámka: kalendář je statický, tajný odkaz brání jen běžnému odemknutí, kódy samotné chrání až datum začátku platnosti v e-shopu.
+ */
+export const PREVIEW_TOKEN_SHA256 = '92e9c2d48ad578c3d885cc59a448e1a54c7ae3e0e610d6edd8b20363ca0817cc';
+
 export const firebaseEnabled = () => !!FIREBASE.apiKey && !!FIREBASE.projectId;
 
 /**

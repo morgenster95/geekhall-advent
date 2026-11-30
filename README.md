@@ -54,10 +54,25 @@ Zadání obsahovalo dvakrát stejnou slevu 5 % při nákupu nad 2 000 Kč do 10 
 
 ## Odkazy pro kontrolu
 
-- `?kontrola` – všech 24 karet je otočených, okénka jdou rovnou proklikat (nic se neukládá). Nejlepší odkaz na schvalování.
-- `?nahled=geekadvent` – všechna okénka jsou odemčená, ale boostery zůstávají zavřené (hodí se na zkoušku trhání).
-- `?kontrola&den=14` – otevře rovnou okno daného dne.
-- Bez parametru je kalendář zamčený až do 1. 12. 2026. Parametry zůstávají v adrese, odkaz jde zkopírovat z adresního řádku.
+V **ostré verzi** (větev `produkce`) jsou běžné kontrolní odkazy vypnuté, aby si nikdo nemohl předčasně odemknout slevové kódy. Pro testování slouží **tajný odkaz s heslem**. V repozitáři je jen jeho otisk (`PREVIEW_TOKEN_SHA256` v `src/config.ts`), heslo znají jen testeři. Odkaz funguje na každé adrese (domény, `geekhall-advent.web.app`, zkušební kanál):
+
+- `?nahled=HESLO`: všechna okénka odemčená, **boostery zavřené** (zkouška trhání a otevírání), nic se neukládá do databáze.
+- `?nahled=HESLO&vse`: totéž, ale všech 24 karet rovnou otočených.
+- `?kontrola=HESLO`: všech 24 karet otočených, okénka jdou rovnou proklikat.
+- `&den=14`: otevře rovnou okno daného dne.
+- Bez hesla je kalendář zamčený do 1. 12. 2026 a odemyká se o půlnoci pražského času. Parametry zůstávají v adrese, odkaz jde zkopírovat z adresního řádku.
+
+Na testovacím webu (větev `main`) fungují navíc starší odkazy `?kontrola` a `?nahled=geekadvent` bez hesla.
+
+**Nové heslo** (po spuštění doporučeno vyměnit): vygenerujte náhodné heslo a jeho otisk vložte do `PREVIEW_TOKEN_SHA256`:
+
+```bash
+node -e "const t=require('crypto').randomBytes(18).toString('base64url');console.log('heslo:',t);console.log('otisk:',require('crypto').createHash('sha256').update(t).digest('hex'))"
+```
+
+Prázdný řetězec v `PREVIEW_TOKEN_SHA256` tajný odkaz úplně vypne (doporučeno po skončení kampaně).
+
+**Zkouška finální verze:** ručně spusťte workflow „Nasazení na Firebase“ se zaškrtnutou volbou „zkouška“. Nasadí přesně ostrou verzi na zkušební kanál `final` (platí 7 dní), veřejný web se nezmění.
 
 ## Vývoj a nasazení
 
