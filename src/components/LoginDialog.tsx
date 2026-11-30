@@ -71,7 +71,7 @@ export function LoginDialog({ open, reason, onClose, onSignedIn }: Props) {
           <div className="login-sent" role="status">
             <CheckCircle2 size={34} />
             <strong>Odkaz je na cestě</strong>
-            <span>Poslali jsme ho na <b>{sentTo}</b>. Otevřete e-mail a klikněte na odkaz, přihlásíte se hned. Nepřišel? Podívejte se do nevyžádané pošty.</span>
+            <span>Poslali jsme ho na <b>{sentTo}</b>. Otevřete e-mail a klikněte na odkaz, přihlásíte se hned. Nepřišel? Podívejte se do nevyžádané pošty. Tip: otevřete odkaz ve stejném prohlížeči, ve kterém jste o něj žádali, jinak vás web ještě jednou požádá o e-mail.</span>
             <button className="link" onClick={() => setSentTo('')}>Zadat jiný e-mail</button>
           </div>
         ) : (

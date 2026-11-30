@@ -8,6 +8,7 @@ import type { Door, Progress, User } from './types';
 import { DoorGrid, LABELS, STARS } from './components/DoorGrid';
 import { DoorModal } from './components/DoorModal';
 import { LoginDialog } from './components/LoginDialog';
+import { EmailConfirmDialog } from './components/EmailConfirmDialog';
 import { GiftsDrawer } from './components/GiftsDrawer';
 import { DiceArt, Celebrate, Drift, Lights, Logo, PixelTree, Snow } from './components/Decor';
 import { HeroArt } from './components/HeroArt';
@@ -66,6 +67,7 @@ export default function App() {
   const [progress, setProgress] = useState<Progress>(EMPTY);
   const [modalDay, setModalDay] = useState<number | null>(null);
   const [lockHint, setLockHint] = useState('');
+  const [confirmLink, setConfirmLink] = useState(false);
   const [opening, setOpening] = useState<number | null>(null);
   const [login, setLogin] = useState<{ open: boolean; reason?: string; pendingDay?: number }>({ open: false });
   const [drawer, setDrawer] = useState(false);
@@ -81,6 +83,7 @@ export default function App() {
     toastTimer.current = setTimeout(() => setToast(''), 4200);
   }, []);
   useEffect(() => { const h = (e: Event) => notify(String((e as CustomEvent).detail || 'Přihlášení se nepodařilo.')); window.addEventListener('gh-auth-error', h); return () => window.removeEventListener('gh-auth-error', h); }, [notify]);
+  useEffect(() => { const h = () => setConfirmLink(true); window.addEventListener('gh-email-needed', h); return () => window.removeEventListener('gh-email-needed', h); }, []);
 
   useEffect(() => {
     let off: (() => void) | undefined;
@@ -358,6 +361,7 @@ export default function App() {
           setBurst((b) => b + 1);
         }}
       />
+      <EmailConfirmDialog open={confirmLink} onClose={() => { setConfirmLink(false); history.replaceState(null, '', location.origin + location.pathname); }} onDone={() => { setConfirmLink(false); notify('Jste přihlášeni. Hezký advent!'); }} />
       <LoginDialog open={login.open} reason={login.reason} onClose={() => setLogin({ open: false })} onSignedIn={() => { setLogin((l) => ({ ...l, open: false })); notify('Jste přihlášeni. Hezký advent!'); }} />
       <GiftsDrawer
         open={drawer} user={user} newsletter={progress.newsletter} doors={openedDoors}
