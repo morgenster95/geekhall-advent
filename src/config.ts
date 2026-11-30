@@ -6,12 +6,12 @@
  *    (přihlášení jen e-mailem bez ověření, data jen v prohlížeči).
  */
 export const FIREBASE = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  storageBucket: '',
-  messagingSenderId: '',
-  appId: '',
+  apiKey: 'AIzaSyDU7gl07RzH1DUdEal-jBI824eQAQxZohI',
+  authDomain: 'geekhall-advent.firebaseapp.com',
+  projectId: 'geekhall-advent',
+  storageBucket: 'geekhall-advent.firebasestorage.app',
+  messagingSenderId: '335646152068',
+  appId: '1:335646152068:web:b3876bffec76f9743df9d1',
 };
 
 /** 'draft' = u nabídek a soutěží se ukazují poznámky „k potvrzení“. Před spuštěním přepněte na 'live'. */
