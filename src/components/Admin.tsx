@@ -49,6 +49,11 @@ export function Admin() {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
+    const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex, nofollow'; document.head.appendChild(m);
+    return () => m.remove();
+  }, []);
+
+  useEffect(() => {
     let off: (() => void) | undefined;
     backend.watch((u) => { setUser(u); setReady(true); }).then((f) => { off = f; });
     return () => off?.();
