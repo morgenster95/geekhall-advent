@@ -14,8 +14,12 @@ export const FIREBASE = {
   appId: '1:335646152068:web:b3876bffec76f9743df9d1',
 };
 
-/** 'draft' = u nabídek a soutěží se ukazují poznámky „k potvrzení“. Před spuštěním přepněte na 'live'. */
-export const CONTENT_MODE: 'draft' | 'live' = 'draft';
+/**
+ * 'draft' = u nabídek a soutěží se ukazují poznámky „k potvrzení“ a fungují kontrolní odkazy.
+ * 'live'  = ostrý provoz. Režim určuje sestavení, ne ruční přepsání: workflow staví větev `produkce`
+ * (a zkušební kanál `final`) s VITE_CONTENT_MODE=live, ostatní sestavení jsou 'draft'.
+ */
+export const CONTENT_MODE: 'draft' | 'live' = import.meta.env.VITE_CONTENT_MODE === 'live' ? 'live' : 'draft';
 
 /**
  * Klíč pro náhled všech okének před 1. prosincem: otevřete web s ?nahled=KLÍČ
