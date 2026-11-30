@@ -52,6 +52,8 @@ interface Props {
   entered: boolean;
   canPrev: boolean;
   canNext: boolean;
+  /** hláška pod obsahem, např. že další okénko ještě není odemčené */
+  hint?: string;
   onPrev: () => void;
   onNext: () => void;
   onClose: () => void;
@@ -64,7 +66,7 @@ interface Props {
   onNewsletterOffer: (v: boolean) => void;
 }
 
-export function DoorModal({ door, email, preview, draft, entered, canPrev, canNext, onPrev, onNext, onClose, onShare, onCopy, onEnter, onWin, offerNewsletter, onNewsletterOffer }: Props) {
+export function DoorModal({ door, email, preview, draft, entered, canPrev, canNext, hint, onPrev, onNext, onClose, onShare, onCopy, onEnter, onWin, offerNewsletter, onNewsletterOffer }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [busy, setBusy] = useState(false);
   const [formError, setFormError] = useState('');
@@ -229,6 +231,8 @@ export function DoorModal({ door, email, preview, draft, entered, canPrev, canNe
             )}
 
             {draft && door.confirm && <div className="draft-note"><b>K potvrzení:</b> {door.confirm}</div>}
+
+            {hint && <p className="modal-hint" role="status">{hint}</p>}
 
             <nav className="modal-nav" aria-label="Další okénka">
               <button disabled={!canPrev} onClick={onPrev}><ChevronLeft size={17} /> Předchozí</button>

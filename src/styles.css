@@ -728,3 +728,6 @@ body { overflow-x: clip; }
 .pk-burst { display: none; }
 .card.opening .pk-burst { display: block; }
 html { overflow-x: clip; }
+
+/* hláška v okně, např. že další okénko ještě není odemčené */
+.modal-hint { margin: 14px 0 0; padding: 12px 16px; border-radius: 12px; background: #fff3cd; color: #5b4300; font-weight: 500; }

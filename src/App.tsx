@@ -79,11 +79,14 @@ export default function App() {
   /** bez přihlášení: ukázková verze nebo náhled (?nahled=…) – postup se ukládá jen v prohlížeči */
   const guest = DEMO_MODE || preview;
   const [today, setToday] = useState(() => availableDay());
-  const max = preview ? 24 : today;
+  // v náhledu lze zkusit i jiný „dnešek“: &dnes=5 (0 až 24), třeba pro vyzkoušení, že další okénko ještě nejde otevřít
+  const simDay = preview && /^\d{1,2}$/.test(params.get('dnes') || '') ? Math.min(24, Number(params.get('dnes'))) : null;
+  const max = preview ? (simDay ?? 24) : today;
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [progress, setProgress] = useState<Progress>(EMPTY);
   const [modalDay, setModalDay] = useState<number | null>(null);
+  const [lockHint, setLockHint] = useState('');
   const [opening, setOpening] = useState<number | null>(null);
   const [login, setLogin] = useState<{ open: boolean; reason?: string; pendingDay?: number }>({ open: false });
   const [drawer, setDrawer] = useState(false);
@@ -122,20 +125,29 @@ export default function App() {
 
   const openDoor = useCallback(async (day: number, el?: HTMLElement) => {
     if (el) trigger.current = el;
-    if (day > max) { notify(`Okénko ${day} se odemkne ${day}. prosince o půlnoci.`); return; }
+    if (day > max) {
+      const msg = max >= 1 && day === max + 1 ? 'Další okénko se odemkne zítra o půlnoci. Zkuste to zase zítra.' : `Okénko ${day} se odemkne ${day}. prosince o půlnoci.`;
+      if (modalDay) setLockHint(msg); else notify(msg);   // v okně se hláška ukáže přímo v něm (toast by byl za oknem)
+      return;
+    }
+    setLockHint('');
     if (!user && !guest) { setLogin({ open: true, reason: 'Přihlaste se a otevřete okénko', pendingDay: day }); return; }
     if (!progress.opened[day] && !showAll) {
-      setOpening(day);
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => setBurst((b) => b + 1), 1500);
-      await new Promise((r) => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2700));
-      setOpening(null);
+      // trhání boosteru jen při otevření z kalendáře; při přepnutí šipkami v otevřeném okně se animace přeskočí (grid je pod oknem)
+      const animate = !modalDay && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (animate) {
+        setOpening(day);
+        setTimeout(() => setBurst((b) => b + 1), 1500);
+        await new Promise((r) => setTimeout(r, 2700));
+        setOpening(null);
+      }
       setProgress((p) => { const n = { ...p, opened: { ...p.opened, [day]: new Date().toISOString() } }; if (!user) saveGuest(n); return n; });
       if (user) backend.markOpened(user, day, preview).catch(() => notify('Okénko se nepodařilo uložit k účtu. Zkuste to prosím znovu.'));
       setBurst((b) => b + 1);
     }
     setModalDay(day);
     const url = new URL(location.href); url.searchParams.set('den', String(day)); history.replaceState(null, '', url);
-  }, [max, user, progress.opened, preview, showAll, notify]);
+  }, [max, user, progress.opened, preview, showAll, modalDay, notify]);
 
   useEffect(() => {
     if (user && login.pendingDay && !login.open) { const d = login.pendingDay; setLogin({ open: false }); void openDoor(d); }
@@ -150,6 +162,7 @@ export default function App() {
 
   function closeModal() {
     setModalDay(null);
+    setLockHint('');
     const url = new URL(location.href); url.searchParams.delete('den'); history.replaceState(null, '', url);
     trigger.current?.focus();
   }
@@ -172,7 +185,7 @@ export default function App() {
   const door = modalDay ? ALL_DOORS[modalDay - 1] : null;
   const openedCount = openedMap.size;
   const status = showAll ? 'Kontrolní režim – všech 24 karet je otočených'
-    : preview ? 'Režim náhledu – všechna okénka jsou odemčená'
+    : preview ? (simDay !== null ? `Režim náhledu – simulace: dnes je ${simDay}. prosince` : 'Režim náhledu – všechna okénka jsou odemčená')
     : max === 0 ? 'První okénko se odemkne 1. prosince o půlnoci'
     : max >= 24 ? 'Všechna okénka jsou odemčená. Veselé Vánoce!'
     : openedMap.has(max) ? `Dnešní okénko máte otevřené. Zítra čeká ${max + 1}.`
@@ -336,7 +349,8 @@ export default function App() {
         draft={draft}
         entered={!!door && progress.entries.includes(door.day)}
         canPrev={!!door && door.day > 1}
-        canNext={!!door && door.day < max}
+        canNext={!!door && door.day < 24}
+        hint={lockHint}
         onPrev={() => door && openDoor(door.day - 1)}
         onNext={() => door && openDoor(door.day + 1)}
         onClose={closeModal}
