@@ -38,6 +38,9 @@ export const CATEGORIES = [
   { label: 'Blog', url: SHOP + 'blog/' },
 ];
 const CAT = {
+  starwars: SHOP + 'kategorie/star-wars-2/',
+  potter: SHOP + 'kategorie/harry-potter-2/',
+  starcraft: SHOP + 'kategorie/dalsi-produkty/wargaming-a-barveni/starcraft-the-miniatures-game/',
   figurky: SHOP + 'kategorie/merch/figurky-a-sosky/',
   plysaci: SHOP + 'kategorie/merch/plysaci/',
   deskovky: SHOP + 'kategorie/deskove-hry/',
@@ -53,7 +56,7 @@ export const CONTEST_DAYS = [5, 13, 19];
 
 const shop = { url: SHOP, urlLabel: 'Do e-shopu Geek Hall' };
 const HOW = 'Kód zadejte v košíku e-shopu Geek Hall.';
-const CAP = 'Platí pro objednávky do 10 000 Kč.';
+const CAP = 'Platí pro objednávky do 10 000 Kč.';
 const CATNOTE = 'Hodnota nákupu se počítá jen z produktů této kategorie a sleva platí jen na ně.';
 const CONF = 'Ověřit podmínky slevy a založit kód v e-shopu (viz README).';
 const CONF_MIN = 'Založit kód v e-shopu: sleva jen na produkty dané kategorie, minimum se počítá jen z nich (viz README).';
@@ -65,7 +68,7 @@ export const doors: Door[] = [
 
 Slevové kódy zadáte v košíku e-shopu Geek Hall. U většiny platí sleva jen na produkty z jedné kategorie, třeba Warhammer, Pokémon nebo deskovky, a minimální nákup se počítá jen z nich. Podmínky najdete vždy u kódu.
 
-Bonus na startu: doprava je u nás zdarma při nákupu nad 3 000 Kč.
+Bonus na startu: doprava je u nás zdarma při nákupu nad 3 000 Kč.
 
 Co otevřete, to máte ve sbírce. Najdete to kdykoli v sekci „Moje karty“.`,
     more: 'Zítra vás čeká první kvíz a s ním i první sleva. Rozbalte si ho.',
@@ -79,7 +82,7 @@ Kdo odpoví správně na všechny, čeká ho odměna.`,
     game: {
       kind: 'quiz',
       hideAnswers: true,
-      reward: 'Výborně, jste pravý geek! Do košíku zadejte kód GEEK-D20 a při nákupu nad 2 000 Kč máte slevu 5 %. Platí pro objednávky do 10 000 Kč a do 31. 12.',
+      reward: 'Výborně, jste pravý geek! Do košíku zadejte kód GEEK-D20 a při nákupu nad 2 000 Kč máte slevu 5 %. Platí pro objednávky do 10 000 Kč a do 31. 12. 2026.',
       fail: 'Tentokrát to nevyšlo. Zkuste to znovu.',
       questions: [
         { q: 'Jak se jmenuje pouštní planeta, na které vyrůstal Luke Skywalker?', options: ['Hoth', 'Tatooine', 'Endor', 'Naboo'], answer: 1 },
@@ -88,7 +91,6 @@ Kdo odpoví správně na všechny, čeká ho odměna.`,
         { q: 'Kolik Kamenů nekonečna je v komiksech a filmech Marvelu?', options: ['5', '6', '7', '9'], answer: 1 },
       ],
     },
-    confirm: 'Založit kód GEEK-D20: 5 % při nákupu nad 2 000 Kč, do objednávky 10 000 Kč.',
   },
   {
     day: 3, type: 'tip', title: '4 tipy, jak pečovat o sběratelské figurky',
@@ -103,31 +105,31 @@ Kdo odpoví správně na všechny, čeká ho odměna.`,
     url: CAT.figurky, urlLabel: 'Figurky a sošky',
   },
   {
-    day: 4, type: 'offer', title: '5 % na figurky a sošky',
+    day: 4, type: 'offer', title: '5 % na figurky a sošky',
     text: `Včera jsme si ukázali, jak o figurky pečovat. Dnes si můžete přidat další.
 
-Pokud nakoupíte figurky a sošky za více než 1 000 Kč, máte na ně slevu 5 %. ${CATNOTE} ${HOW}
+Pokud nakoupíte figurky a sošky za více než 1 000 Kč, máte na ně slevu 5 %. ${CATNOTE} ${HOW}
 
-Platí do 31. 12.`,
-    coupon: { code: 'GEEK-SOSKA', value: 'Sleva 5 % na figurky a sošky při jejich nákupu nad 1 000 Kč', valid: 'Platí do 31. 12.' },
-    confirm: CONF_MIN, url: CAT.figurky, urlLabel: 'Figurky a sošky',
+Platí do 31. 12. 2026.`,
+    coupon: { code: 'GEEK-SOSKA', value: 'Sleva 5 % na figurky a sošky při jejich nákupu nad 1 000 Kč', valid: 'Platí do 31. 12. 2026' },
+    url: CAT.figurky, urlLabel: 'Figurky a sošky',
   },
   {
     day: 5, type: 'contest', title: 'Soutěž o herní set dle vašeho výběru',
     text: `Mikuláš letos nadělí geekovi radost.
 
-Soutěžíme o nákup v e-shopu Geek Hall v hodnotě 3 000 Kč. Stačí vyplnit svůj e-mail a jste ve hře.
+Soutěžíme o nákup v e-shopu Geek Hall v hodnotě 3 000 Kč. Stačí vyplnit svůj e-mail a jste ve hře.
 
 Výherce vylosujeme na Štědrý den 24. 12. a ozveme se mu e-mailem.
 
 Držíme palce!`,
     contest: {
       kind: 'email',
-      prize: 'Dárkový poukaz do e-shopu Geek Hall v hodnotě 3 000 Kč',
+      prize: 'Dárkový poukaz do e-shopu Geek Hall v hodnotě 3 000 Kč',
       rules: 'Zapojit se můžete do 23. 12. 2026 do 23:59. Výherce vylosujeme 24. 12. a pošleme mu e-mail.',
       until: '2026-12-23T23:59:59+01:00',
     },
-    confirm: 'Potvrdit hlavní cenu (poukaz 3 000 Kč) a pořadatele soutěže.', ...shop,
+    confirm: 'Potvrdit hlavní cenu (poukaz 3 000 Kč) a pořadatele soutěže.', ...shop,
   },
   {
     day: 6, type: 'game', title: 'Jak dobře znáte svět her?',
@@ -149,15 +151,15 @@ Držíme palce!`,
     },
   },
   {
-    day: 7, type: 'offer', title: 'Star Wars: 10 % na produkty ze vzdálené galaxie',
+    day: 7, type: 'offer', title: 'Star Wars: 10 % na produkty ze vzdálené galaxie',
     text: `Ať je s vámi Síla, i když je v košíku pár věcí navíc.
 
-Pokud nakoupíte produkty Star Wars za více než 2 000 Kč, máte na ně slevu 10 %. ${CATNOTE} ${HOW}
+Pokud nakoupíte produkty z kategorie Star Wars za více než 2 000 Kč, máte na ně slevu 10 %. ${CATNOTE} V kategorii najdete figurky, merch i karetní hru Star Wars: Unlimited. ${HOW}
 
-${CAP} Platí do 31. 12.`,
+${CAP} Platí do 31. 12. 2026.`,
     image: { src: IMG + 'obiwan.png', alt: 'Figurka Obi-Wan Kenobi z Hvězdných válek' },
-    coupon: { code: 'GEEK-SILA', value: 'Sleva 10 % na produkty Star Wars při jejich nákupu nad 2 000 Kč', valid: 'Do objednávky 10 000 Kč, platí do 31. 12.' },
-    confirm: CONF_MIN, url: CAT.sberatelske + 'star-wars-unlimited/', urlLabel: 'Star Wars: Unlimited',
+    coupon: { code: 'GEEK-SILA', value: 'Sleva 10 % na kategorii Star Wars při nákupu z ní nad 2 000 Kč', terms: 'Platí pro objednávky do 10 000 Kč.', valid: 'Platí do 31. 12. 2026' },
+    url: CAT.starwars, urlLabel: 'Kategorie Star Wars',
   },
   {
     day: 8, type: 'tip', title: 'Dárek pro sběratele, hráče i deskovkáře',
@@ -171,14 +173,14 @@ ${CAP} Platí do 31. 12.`,
     more: 'Nevíte si rady? Napište nám a poradíme.',
   },
   {
-    day: 9, type: 'offer', title: 'Deskové hry: 5 % na dlouhé zimní večery',
+    day: 9, type: 'offer', title: 'Deskové hry: 5 % na dlouhé zimní večery',
     text: `Vánoční svátky patří rodině a společné hře. Dnes jsou deskovky levnější.
 
-Pokud nakoupíte deskové hry za více než 1 000 Kč, máte na ně slevu 5 %. ${CATNOTE} ${HOW}
+Pokud nakoupíte deskové hry za více než 1 000 Kč, máte na ně slevu 5 %. ${CATNOTE} ${HOW}
 
-Platí do 31. 12.`,
+Platí do 31. 12. 2026.`,
     image: { src: IMG + 'strategicke.jpg', alt: 'Strategické deskové hry' },
-    coupon: { code: 'GEEK-KOSTKA', value: 'Sleva 5 % na deskové hry při jejich nákupu nad 1 000 Kč', valid: 'Platí do 31. 12.' },
+    coupon: { code: 'GEEK-KOSTKA', value: 'Sleva 5 % na deskové hry při jejich nákupu nad 1 000 Kč', valid: 'Platí do 31. 12. 2026' },
     confirm: CONF_MIN, url: CAT.deskovky, urlLabel: 'Deskové hry',
   },
   {
@@ -195,50 +197,49 @@ Platí do 31. 12.`,
     ...shop,
   },
   {
-    day: 11, type: 'offer', title: 'Barvení a modelařství: 10 % na štětce a barvy',
+    day: 11, type: 'offer', title: 'Barvení a modelařství: 10 % na štětce a barvy',
     text: `Ať figurky na stole vypadají jako z turnaje. Dnes jsou barvy, štětce a modelářské potřeby levnější.
 
-Pokud nakoupíte barvy a modelářské potřeby za více než 1 000 Kč, máte na ně slevu 10 %. ${CATNOTE} ${HOW}
+Pokud nakoupíte barvy a modelářské potřeby za více než 1 000 Kč, máte na ně slevu 10 %. ${CATNOTE} ${HOW}
 
-Platí do 31. 12.`,
-    coupon: { code: 'GEEK-STETEC', value: 'Sleva 10 % na barvení a modelařství při jejich nákupu nad 1 000 Kč', valid: 'Platí do 31. 12.' },
-    confirm: CONF_MIN, url: CAT.barveni, urlLabel: 'Wargaming a barvení',
+Platí do 31. 12. 2026.`,
+    coupon: { code: 'GEEK-STETEC', value: 'Sleva 10 % na barvení a modelařství při jejich nákupu nad 1 000 Kč', valid: 'Platí do 31. 12. 2026' },
+    url: CAT.barveni, urlLabel: 'Wargaming a barvení',
   },
   {
-    day: 12, type: 'offer', title: 'Plyšáci: 10 % na mazlíky pod stromeček',
+    day: 12, type: 'offer', title: 'Plyšáci: 10 % na mazlíky pod stromeček',
     text: `Plyšák se hodí pod stromeček každému, malému i velkému. Pokémoni, oblíbení hrdinové i klasika.
 
-Při nákupu plyšáků máte slevu 10 %, bez minimální hodnoty nákupu. ${HOW}
+Při nákupu plyšáků máte slevu 10 %, bez minimální hodnoty nákupu. ${HOW}
 
-Platí do 31. 12.`,
+Platí do 31. 12. 2026.`,
     image: { src: IMG + 'plysak.jpg', alt: 'Plyšák Teddiursa z kolekce Pokémon Squishmallows' },
-    coupon: { code: 'GEEK-PLYSAK', value: 'Sleva 10 % na plyšáky', valid: 'Platí do 31. 12.' },
+    coupon: { code: 'GEEK-PLYSAK', value: 'Sleva 10 % na plyšáky', valid: 'Platí do 31. 12. 2026' },
     confirm: CONF, url: CAT.plysaci, urlLabel: 'Plyšáci',
   },
   {
     day: 13, type: 'contest', title: 'Kolik balíčků jsme letos odeslali?',
     text: `Krabice, krabičky a pořádné balíky. Letos jsme jich odeslali opravdu hodně.
 
-Zkuste odhadnout, kolik balíčků jsme v roce 2026 odeslali. Kdo se trefí nejblíž, vyhraje poukaz do e-shopu v hodnotě 1 000 Kč.
+Zkuste odhadnout, kolik balíčků jsme v roce 2026 odeslali. Kdo se trefí nejblíž, vyhraje poukaz do e-shopu v hodnotě 1 000 Kč. Počítáme dokončené objednávky k 18. 12. 2026.
 
 Zadejte svůj tip a e-mail. Tipy můžete posílat do pátku 18. 12. Výherce vyhlásíme v pondělí 21. 12. a ozveme se mu e-mailem.`,
     contest: {
       kind: 'number', placeholder: 'Váš tip (celé číslo)',
-      prize: 'Dárkový poukaz do e-shopu Geek Hall v hodnotě 1 000 Kč',
-      rules: 'Tipy můžete posílat do 18. 12. 2026 do 23:59. Vyhrává nejbližší tip, při shodě ten dříve odeslaný. Výherce vyhlásíme 21. 12.',
+      prize: 'Dárkový poukaz do e-shopu Geek Hall v hodnotě 1 000 Kč',
+      rules: 'Tipy můžete posílat do 18. 12. 2026 do 23:59. Rozhoduje počet dokončených objednávek v e-shopu k 18. 12. 2026. Vyhrává nejbližší tip, při shodě ten dříve odeslaný. Výherce vyhlásíme 21. 12.',
       until: '2026-12-18T23:59:59+01:00',
     },
-    confirm: 'Doplnit skutečný počet odeslaných balíků za rok 2026 (pro vyhodnocení) a cenu 1 000 Kč.',
   },
   {
-    day: 14, type: 'offer', title: 'Warhammer: 10 % ve jménu Císaře',
+    day: 14, type: 'offer', title: 'Warhammer: 10 % ve jménu Císaře',
     text: `Za Císaře! Nebo za Sigmara, jak je libo. Armáda se sama nepostaví.
 
-Pokud nakoupíte produkty Warhammer (40k a Age of Sigmar) za více než 3 000 Kč, máte na ně slevu 10 %. ${CATNOTE} ${HOW}
+Pokud nakoupíte produkty Warhammer (40k a Age of Sigmar) za více než 3 000 Kč, máte na ně slevu 10 %. ${CATNOTE} ${HOW}
 
-${CAP} Platí do 31. 12.`,
+${CAP} Platí do 31. 12. 2026.`,
     image: { src: IMG + 'warhammer.png', alt: 'Logo Warhammer' },
-    coupon: { code: 'GEEK-WAAAGH', value: 'Sleva 10 % na Warhammer (40k, Age of Sigmar) při jeho nákupu nad 3 000 Kč', valid: 'Do objednávky 10 000 Kč, platí do 31. 12.' },
+    coupon: { code: 'GEEK-WAAAGH', value: 'Sleva 10 % na Warhammer (40k, Age of Sigmar) při jeho nákupu nad 3 000 Kč', terms: 'Platí pro objednávky do 10 000 Kč.', valid: 'Platí do 31. 12. 2026' },
     confirm: CONF_MIN, url: CAT.barveni, urlLabel: 'Wargaming a barvení',
   },
   {
@@ -271,41 +272,41 @@ ${CAP} Platí do 31. 12.`,
     },
   },
   {
-    day: 17, type: 'offer', title: 'Harry Potter: 10 % z Příčné ulice',
+    day: 17, type: 'offer', title: 'Harry Potter: 10 % z Příčné ulice',
     text: `Sova s dopisem dorazila. Bradavice posílají pozvánku na nákup.
 
-Pokud nakoupíte produkty Harry Potter za více než 2 000 Kč, máte na ně slevu 10 %. ${CATNOTE} ${HOW}
+Pokud nakoupíte produkty z kategorie Harry Potter za více než 2 000 Kč, máte na ně slevu 10 %. ${CATNOTE} ${HOW}
 
-${CAP} Platí do 31. 12.`,
+${CAP} Platí do 31. 12. 2026.`,
     image: { src: IMG + 'potter.jpeg', alt: 'Sada oblečení Harry Potter, kolej Zmijozel' },
-    coupon: { code: 'GEEK-BRADAVICE', value: 'Sleva 10 % na produkty Harry Potter při jejich nákupu nad 2 000 Kč', valid: 'Do objednávky 10 000 Kč, platí do 31. 12.' },
-    confirm: CONF_MIN, url: CAT.merch, urlLabel: 'Merch',
+    coupon: { code: 'GEEK-BRADAVICE', value: 'Sleva 10 % na kategorii Harry Potter při nákupu z ní nad 2 000 Kč', terms: 'Platí pro objednávky do 10 000 Kč.', valid: 'Platí do 31. 12. 2026' },
+    url: CAT.potter, urlLabel: 'Kategorie Harry Potter',
   },
   {
-    day: 18, type: 'offer', title: 'Pokémon TCG: 5 % na chytání karet',
+    day: 18, type: 'offer', title: 'Pokémoni: 5 % na chytání karet',
     text: `Pikachu hlásí: ve vánočním nákupu to chce pár boosterů navíc.
 
-Pokud nakoupíte produkty Pokémon TCG za více než 4 000 Kč, máte na ně slevu 5 %. ${CATNOTE} ${HOW}
+Pokud nakoupíte produkty z kategorie Pokémoni za více než 4 000 Kč, máte na ně slevu 5 %. ${CATNOTE} ${HOW}
 
-${CAP} Platí do 31. 12.`,
+${CAP} Platí do 31. 12. 2026.`,
     image: { src: IMG + 'pikachu.png', alt: 'Pikachu' },
-    coupon: { code: 'GEEK-POKEBALL', value: 'Sleva 5 % na Pokémon TCG při jeho nákupu nad 4 000 Kč', valid: 'Do objednávky 10 000 Kč, platí do 31. 12.' },
-    confirm: CONF_MIN, url: CAT.pokemon, urlLabel: 'Pokémoni',
+    coupon: { code: 'GEEK-POKEBALL', value: 'Sleva 5 % na kategorii Pokémoni při nákupu z ní nad 4 000 Kč', terms: 'Platí pro objednávky do 10 000 Kč.', valid: 'Platí do 31. 12. 2026' },
+    url: CAT.pokemon, urlLabel: 'Kategorie Pokémoni',
   },
   {
     day: 19, type: 'contest', title: 'Soutěž o nejlepší geek koutek',
     text: `Police plná figurek, herní setup, nebo celá vitrína? Ukažte nám, kde bydlí váš nejoblíbenější kousek.
 
-Vyfoťte svůj geek koutek a pošlete nám ho. Majitel toho nejzajímavějšího vyhraje nákup v e-shopu Geek Hall v hodnotě 2 000 Kč.
+Vyfoťte svůj geek koutek a pošlete nám ho. Majitel toho nejzajímavějšího vyhraje nákup v e-shopu Geek Hall v hodnotě 2 000 Kč.
 
 Fotky můžete posílat do úterý 22. 12., výherce vyhlásíme ve středu 23. 12.`,
     contest: {
       kind: 'photo',
-      prize: 'Dárkový poukaz do e-shopu Geek Hall v hodnotě 2 000 Kč',
+      prize: 'Dárkový poukaz do e-shopu Geek Hall v hodnotě 2 000 Kč',
       rules: 'Fotky můžete posílat do 22. 12. 2026 do 23:59. Fotka musí být vlastní a neupravená. Výherce vyhlásíme 23. 12.',
       until: '2026-12-22T23:59:59+01:00',
     },
-    confirm: 'Potvrdit cenu (poukaz 2 000 Kč) a že pořadatel smí fotky zveřejnit.',
+    confirm: 'Potvrdit cenu (poukaz 2 000 Kč) a že pořadatel smí fotky zveřejnit.',
   },
   {
     day: 20, type: 'game', title: 'Jaký jste typ geeka?',
@@ -328,34 +329,34 @@ Fotky můžete posílat do úterý 22. 12., výherce vyhlásíme ve středu 23. 
     },
   },
   {
-    day: 21, type: 'offer', title: 'One Piece TCG: 5 % na hledání pokladu',
+    day: 21, type: 'offer', title: 'One Piece TCG: 5 % na hledání pokladu',
     text: `Poklad Gold Rogera čeká a nová karta do balíčku taky.
 
-Pokud nakoupíte produkty One Piece TCG za více než 4 000 Kč, máte na ně slevu 5 %. ${CATNOTE} ${HOW}
+Pokud nakoupíte produkty One Piece TCG za více než 4 000 Kč, máte na ně slevu 5 %. ${CATNOTE} ${HOW}
 
-${CAP} Platí do 31. 12.`,
-    coupon: { code: 'GEEK-POKLAD', value: 'Sleva 5 % na One Piece TCG při jeho nákupu nad 4 000 Kč', valid: 'Do objednávky 10 000 Kč, platí do 31. 12.' },
+${CAP} Platí do 31. 12. 2026.`,
+    coupon: { code: 'GEEK-POKLAD', value: 'Sleva 5 % na One Piece TCG při jeho nákupu nad 4 000 Kč', terms: 'Platí pro objednávky do 10 000 Kč.', valid: 'Platí do 31. 12. 2026' },
     confirm: CONF_MIN, url: CAT.onepiece, urlLabel: 'One Piece TCG',
   },
   {
-    day: 22, type: 'offer', title: 'StarCraft: 10 % a zerg rush do košíku',
+    day: 22, type: 'offer', title: 'StarCraft: 10 % a zerg rush do košíku',
     text: `Zerglingové jsou na cestě. Základnu už nepostavíte, ale s dnešní slevou si můžete postavit sbírku.
 
-Pokud nakoupíte produkty StarCraft za více než 2 000 Kč, máte na ně slevu 10 %. ${CATNOTE} ${HOW}
+Pokud nakoupíte produkty z kategorie StarCraft za více než 2 000 Kč, máte na ně slevu 10 %. ${CATNOTE} ${HOW}
 
-${CAP} Platí do 31. 12.`,
-    coupon: { code: 'GEEK-ZERG', value: 'Sleva 10 % na produkty StarCraft při jejich nákupu nad 2 000 Kč', valid: 'Do objednávky 10 000 Kč, platí do 31. 12.' },
-    confirm: CONF_MIN, ...shop,
+${CAP} Platí do 31. 12. 2026.`,
+    coupon: { code: 'GEEK-ZERG', value: 'Sleva 10 % na kategorii StarCraft při nákupu z ní nad 2 000 Kč', terms: 'Platí pro objednávky do 10 000 Kč.', valid: 'Platí do 31. 12. 2026' },
+    url: CAT.starcraft, urlLabel: 'StarCraft: The Miniatures Game',
   },
   {
-    day: 23, type: 'offer', title: 'Vánoční loot: 5 % na celý nákup',
+    day: 23, type: 'offer', title: 'Vánoční loot: 5 % na celý nákup',
     text: `Předvánoční loot je tady. Dnes si můžete přihodit cokoli, sleva se počítá z celého nákupu.
 
-Při nákupu nad 2 000 Kč máte slevu 5 % na celý nákup, bez omezení na kategorii. ${HOW}
+Při nákupu nad 2 000 Kč máte slevu 5 % na celý nákup, bez omezení na kategorii. ${HOW}
 
-${CAP} Platí do 24. 12.`,
+${CAP} Platí do 24. 12. 2026.`,
     image: { src: IMG + 'kostky.jpeg', alt: 'Solnička a pepřenka ve tvaru kostek z Dungeons & Dragons' },
-    coupon: { code: 'GEEK-LOOT', value: 'Sleva 5 % na celý nákup nad 2 000 Kč', valid: 'Do objednávky 10 000 Kč, platí do 24. 12.' },
+    coupon: { code: 'GEEK-LOOT', value: 'Sleva 5 % na celý nákup nad 2 000 Kč', terms: 'Platí pro objednávky do 10 000 Kč.', valid: 'Platí do 24. 12. 2026' },
     confirm: CONF, ...shop,
   },
   {
@@ -364,12 +365,12 @@ ${CAP} Platí do 24. 12.`,
 
 Dnes losujeme výherce hlavní ceny, poukazu do e-shopu Geek Hall. Výherci pošleme e-mail ještě dnes.
 
-A protože k Vánocům patří dárky pro všechny, máme jeden i pro vás: legendární drop na závěr. Při nákupu nad 5 000 Kč máte slevu 10 % na celý nákup, bez omezení na kategorii. Platí pro objednávky do 10 000 Kč, kód zadejte do 31. 1. 2027.`,
-    coupon: { code: 'GEEK-LEGENDA', value: 'Sleva 10 % na celý nákup nad 5 000 Kč', valid: 'Do objednávky 10 000 Kč, platí do 31. 1. 2027' },
+A protože k Vánocům patří dárky pro všechny, máme jeden i pro vás: legendární drop na závěr. Při nákupu nad 5 000 Kč máte slevu 10 % na celý nákup, bez omezení na kategorii. Platí pro objednávky do 10 000 Kč, kód zadejte do 31. 1. 2027.`,
+    coupon: { code: 'GEEK-LEGENDA', value: 'Sleva 10 % na celý nákup nad 5 000 Kč', terms: 'Platí pro objednávky do 10 000 Kč.', valid: 'Platí do 31. 1. 2027' },
     more: `Krásné Vánoce a ať se vám pod stromečkem sejde všechno, co si přejete.
 
 Váš Geek Hall`,
-    confirm: 'Potvrdit platnost kódu (do 31. 1. 2027?) a založit kód v e-shopu.', ...shop,
+    ...shop,
   },
 ];
 

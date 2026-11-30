@@ -48,7 +48,7 @@ export function Rules() {
           <li><b>Doba konání:</b> od 13. 12. 2026 do 18. 12. 2026 do 23:59.</li>
           <li><b>Jak se zapojit:</b> v okénku 13. 12. adventního kalendáře zadat číselný tip a e-mail a potvrdit souhlas s pravidly.</li>
           <li><b>Výhra:</b> 1× dárkový poukaz do e-shopu Geek Hall v hodnotě 1 000 Kč, platný do 31. 1. 2027.</li>
-          <li><b>Výběr výherce:</b> vyhrává účastník, jehož tip je nejblíže počtu balíčků, které Geek Hall odeslal v roce 2026 podle evidence pořadatele. Při stejně blízkých tipech vyhrává ten, který byl odeslán dříve.</li>
+          <li><b>Výběr výherce:</b> vyhrává účastník, jehož tip je nejblíže počtu balíčků, které Geek Hall odeslal v roce 2026. Za tento počet se považuje počet dokončených objednávek v e-shopu Geek Hall k 18. 12. 2026 podle evidence pořadatele. Při stejně blízkých tipech vyhrává ten, který byl odeslán dříve.</li>
           <li><b>Vyhlášení:</b> výherce vyhlásíme 21. 12. 2026 a pošleme mu e-mail.</li>
         </ul>
 

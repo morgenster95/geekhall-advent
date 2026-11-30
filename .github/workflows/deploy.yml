@@ -32,6 +32,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # kontrolní odkazy (?kontrola) jen na testovacím webu, ne na ostrém (větev produkce)
+          VITE_ALLOW_PREVIEW: ${{ github.ref_name == 'main' && 'true' || 'false' }}
       - if: env.HAS_KEY == 'true'
         uses: google-github-actions/auth@v2
         with:

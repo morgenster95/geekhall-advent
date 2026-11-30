@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Eye, Layers, LogIn, Share2, ShoppingCart, UserRound } from 'lucide-react';
 import { availableDay, BASE, CATEGORIES, CONTACT_URL, CONTEST_DAYS, contestOpen, doors as ALL_DOORS, OPERATOR, PRIVACY_URL, RULES_URL, SHOP } from './content';
-import { CONTENT_MODE, DEMO_MODE, PREVIEW_KEY } from './config';
+import { CONTENT_MODE, DEMO_MODE, PREVIEW_ENABLED, PREVIEW_KEY } from './config';
 import { backend } from './backend';
 import type { Door, Progress, User } from './types';
 import { DoorGrid, LABELS, STARS } from './components/DoorGrid';
@@ -21,9 +21,10 @@ const SS = 'gh-';
  * takže odkaz lze zkopírovat z adresního řádku a poslat dál.
  */
 const params = (() => { try { return new URL(location.href).searchParams; } catch { return new URLSearchParams(); } })();
-const SHOW_ALL = params.has('kontrola') || (params.get('nahled') === PREVIEW_KEY && params.has('vse'));
+const SHOW_ALL = PREVIEW_ENABLED && (params.has('kontrola') || (params.get('nahled') === PREVIEW_KEY && params.has('vse')));
 
 function readPreview(): boolean {
+  if (!PREVIEW_ENABLED) return false;
   try {
     const url = new URL(location.href);
     const q = url.searchParams.get('nahled');

@@ -43,7 +43,7 @@ export function GiftsDrawer({ open, user, newsletter, doors, onClose, onPick, on
             <h3>Slevové kódy</h3>
             {codes.map((d) => (
               <div className="mini-coupon" key={d.day}>
-                <div><span>{d.day}. prosince</span>{d.coupon!.code ? <code>{d.coupon!.code}</code> : <button className="link" onClick={() => onPick(d.day)}>Tajný kupón – zobrazit okénko</button>}</div>
+                <div><span>{d.day}. prosince · {d.coupon!.valid.replace(/\.$/, '').replace('Platí ', '')}</span>{d.coupon!.code ? <code>{d.coupon!.code}</code> : <button className="link" onClick={() => onPick(d.day)}>Tajný kupón – zobrazit okénko</button>}</div>
                 {d.coupon!.code && <button aria-label={`Kopírovat kód ${d.coupon!.code}`} onClick={() => onCopy(d.coupon!.code!)}><Copy size={16} /></button>}
               </div>
             ))}

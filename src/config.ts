@@ -23,6 +23,13 @@ export const CONTENT_MODE: 'draft' | 'live' = 'draft';
  */
 export const PREVIEW_KEY = 'geekadvent';
 
+/**
+ * Kontrolní odkazy (?kontrola, ?nahled=…) odemykají všechna okénka. V ostré verzi (CONTENT_MODE = 'live') jsou VYPNUTÉ,
+ * aby si nikdo nemohl předčasně otevřít slevové kódy. Testovací web je může mít zapnuté přes proměnnou
+ * VITE_ALLOW_PREVIEW=true při sestavení (nastavuje ji workflow pro větev main a pro náhled na GitHub Pages).
+ */
+export const PREVIEW_ENABLED = (CONTENT_MODE as string) !== 'live' || import.meta.env.VITE_ALLOW_PREVIEW === 'true';
+
 export const firebaseEnabled = () => !!FIREBASE.apiKey && !!FIREBASE.projectId;
 
 /**

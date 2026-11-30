@@ -159,7 +159,7 @@ export function DoorModal({ door, email, preview, draft, entered, canPrev, canNe
 
             {door.coupon && (
               <div className="coupon">
-                <div className="coupon-top"><span>Slevový kód do košíku</span><b>{door.coupon.value}</b></div>
+                <div className="coupon-top"><span>Slevový kód do košíku</span><b>{door.coupon.value}</b>{door.coupon.terms && <p className="coupon-terms">{door.coupon.terms}</p>}</div>
                 {door.coupon.code ? (
                   <div className="coupon-row">
                     <code>{door.coupon.code}</code>
@@ -168,7 +168,8 @@ export function DoorModal({ door, email, preview, draft, entered, canPrev, canNe
                 ) : (
                   <div className="coupon-row secret"><span>Tajný kupón Geek Hall · {door.day}. prosince</span></div>
                 )}
-                <small>{door.coupon.valid.replace(/\.$/, '')}. Kód zadejte v košíku e-shopu.</small>
+                <div className="coupon-valid">{door.coupon.valid.replace(/\.$/, '')}</div>
+                <small>Kód zadejte v košíku e-shopu.</small>
                 <small>Kupón máte uložený i v sekci <b>Moje karty</b>.</small>
               </div>
             )}

@@ -20,24 +20,26 @@ Rozdíl: e-shop místo poboček – odměny jsou **slevové kódy `GEEK-…` do 
 
 ## Slevové kódy (13)
 
+Podrobné zadání pro zřízení domény a Firebase je v [docs/ZADANI-DOMENA-A-FIREBASE.md](docs/ZADANI-DOMENA-A-FIREBASE.md), postup losování soutěží v [docs/LOSOVANI.md](docs/LOSOVANI.md).
+
 Podmínky vycházejí z domluvených odměn. U kódů s kategorií se **minimální nákup počítá jen z produktů dané kategorie a sleva platí jen na ně**; u kódů „celý nákup“ (`GEEK-D20`, `GEEK-LOOT`, `GEEK-LEGENDA`) z celého košíku. „Max. objednávka“ znamená, že kód platí jen pro objednávky do uvedené hodnoty. Okénko 1 je uvítací bez kódu (doprava zdarma nad 3 000 Kč je podmínka e-shopu).
 Kofola Nulka z nabídky vypadla. Stejné údaje jsou v `docs/slevove-kody.csv` (středník, UTF-8) pro import nebo ruční založení v e-shopu.
 
-| Okénko | Kód | Odměna | Platí na | Minimální nákup | Max. objednávka | Platnost |
-| --- | --- | --- | --- | --- | --- | --- |
-| 2. 12. | `GEEK-D20` | Sleva 5 % | celý nákup | od 2 000 Kč | do 10 000 Kč | 31. 12. 2026 |
-| 4. 12. | `GEEK-SOSKA` | Sleva 5 % | figurky a sošky | od 1 000 Kč | – | 31. 12. 2026 |
-| 7. 12. | `GEEK-SILA` | Sleva 10 % | produkty Star Wars | od 2 000 Kč | do 10 000 Kč | 31. 12. 2026 |
-| 9. 12. | `GEEK-KOSTKA` | Sleva 5 % | deskové hry | od 1 000 Kč | – | 31. 12. 2026 |
-| 11. 12. | `GEEK-STETEC` | Sleva 10 % | barvení a modelařství | od 1 000 Kč | – | 31. 12. 2026 |
-| 12. 12. | `GEEK-PLYSAK` | Sleva 10 % | plyšáci | bez minima | – | 31. 12. 2026 |
-| 14. 12. | `GEEK-WAAAGH` | Sleva 10 % | Warhammer (40k, Age of Sigmar) | od 3 000 Kč | do 10 000 Kč | 31. 12. 2026 |
-| 17. 12. | `GEEK-BRADAVICE` | Sleva 10 % | produkty Harry Potter | od 2 000 Kč | do 10 000 Kč | 31. 12. 2026 |
-| 18. 12. | `GEEK-POKEBALL` | Sleva 5 % | Pokémon TCG | od 4 000 Kč | do 10 000 Kč | 31. 12. 2026 |
-| 21. 12. | `GEEK-POKLAD` | Sleva 5 % | One Piece TCG | od 4 000 Kč | do 10 000 Kč | 31. 12. 2026 |
-| 22. 12. | `GEEK-ZERG` | Sleva 10 % | produkty StarCraft | od 2 000 Kč | do 10 000 Kč | 31. 12. 2026 |
-| 23. 12. | `GEEK-LOOT` | Sleva 5 % | celý nákup | od 2 000 Kč | do 10 000 Kč | 24. 12. 2026 |
-| 24. 12. | `GEEK-LEGENDA` | Sleva 10 % | celý nákup | od 5 000 Kč | do 10 000 Kč | 31. 1. 2027 |
+| Okénko | Kód | Odměna | Platí na | Minimální nákup | Max. objednávka | Platnost | Kategorie |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2. 12. | `GEEK-D20` | Sleva 5 % | celý nákup | od 2 000 Kč | do 10 000 Kč | 31. 12. 2026 | – |
+| 4. 12. | `GEEK-SOSKA` | Sleva 5 % | kategorie Figurky a sošky | od 1 000 Kč | – | 31. 12. 2026 | [odkaz](https://geekhall.cz/kategorie/merch/figurky-a-sosky/) |
+| 7. 12. | `GEEK-SILA` | Sleva 10 % | kategorie Star Wars | od 2 000 Kč | do 10 000 Kč | 31. 12. 2026 | [odkaz](https://geekhall.cz/kategorie/star-wars-2/) |
+| 9. 12. | `GEEK-KOSTKA` | Sleva 5 % | kategorie Deskové hry | od 1 000 Kč | – | 31. 12. 2026 | [odkaz](https://geekhall.cz/kategorie/deskove-hry/) |
+| 11. 12. | `GEEK-STETEC` | Sleva 10 % | kategorie Barvení a modelařství | od 1 000 Kč | – | 31. 12. 2026 | [odkaz](https://geekhall.cz/kategorie/dalsi-produkty/wargaming-a-barveni/) |
+| 12. 12. | `GEEK-PLYSAK` | Sleva 10 % | kategorie Plyšáci | bez minima | – | 31. 12. 2026 | [odkaz](https://geekhall.cz/kategorie/merch/plysaci/) |
+| 14. 12. | `GEEK-WAAAGH` | Sleva 10 % | Warhammer (40k, Age of Sigmar) | od 3 000 Kč | do 10 000 Kč | 31. 12. 2026 | [odkaz](https://geekhall.cz/kategorie/dalsi-produkty/wargaming-a-barveni/) |
+| 17. 12. | `GEEK-BRADAVICE` | Sleva 10 % | kategorie Harry Potter | od 2 000 Kč | do 10 000 Kč | 31. 12. 2026 | [odkaz](https://geekhall.cz/kategorie/harry-potter-2/) |
+| 18. 12. | `GEEK-POKEBALL` | Sleva 5 % | kategorie Pokémoni | od 4 000 Kč | do 10 000 Kč | 31. 12. 2026 | [odkaz](https://geekhall.cz/kategorie/sberatelske-hry-2/pokemoni/) |
+| 21. 12. | `GEEK-POKLAD` | Sleva 5 % | kategorie One Piece TCG | od 4 000 Kč | do 10 000 Kč | 31. 12. 2026 | [odkaz](https://geekhall.cz/kategorie/sberatelske-hry-2/one-piece-karty/) |
+| 22. 12. | `GEEK-ZERG` | Sleva 10 % | kategorie StarCraft | od 2 000 Kč | do 10 000 Kč | 31. 12. 2026 | [odkaz](https://geekhall.cz/kategorie/dalsi-produkty/wargaming-a-barveni/starcraft-the-miniatures-game/) |
+| 23. 12. | `GEEK-LOOT` | Sleva 5 % | celý nákup | od 2 000 Kč | do 10 000 Kč | 24. 12. 2026 | – |
+| 24. 12. | `GEEK-LEGENDA` | Sleva 10 % | celý nákup | od 5 000 Kč | do 10 000 Kč | 31. 1. 2027 | – |
 
 Zadání obsahovalo dvakrát stejnou slevu 5 % při nákupu nad 2 000 Kč do 10 000 Kč, proto jsou kódy dva: `GEEK-D20` (odměna za kvíz v okénku 2) a `GEEK-LOOT` (okénko 23).
 

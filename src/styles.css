@@ -712,3 +712,14 @@ body { overflow-x: clip; }
 .hero-drift { bottom: -3px; }
 .countdown { margin-top: 28px; position: relative; z-index: 3; }
 .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 10px; background: var(--bg); z-index: 2; pointer-events: none; }
+
+/* platnost a podmínky kódu */
+.coupon-terms { margin: 4px 0 0; font-size: 14px; font-weight: 500; color: var(--ink-soft); }
+.coupon-valid { align-self: start; display: inline-block; padding: 6px 14px; border-radius: 999px; background: #202124; color: #fff; font-weight: 700; font-size: 14px; }
+
+/* losování v administraci */
+.admin-draw { width: 100%; display: grid; gap: 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+.admin-draw h2 { font-size: 20px; margin: 10px 0 0; }
+.admin-input { flex: 1 1 260px; min-height: 48px; padding: 0 16px; border: 1px solid #b5babe; border-radius: 999px; font: inherit; }
+.draw-result { display: grid; gap: 10px; background: #f9f9f9; border: 1px solid var(--navy); border-radius: 10px; padding: 14px; }
+.draw-result pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: 14px/1.5 Roboto Variable, Roboto, sans-serif; }

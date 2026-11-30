@@ -4,8 +4,8 @@
  * Data vydá jen databáze podle firestore.rules (funkce isAdmin), seznam v config.ts jen řídí, co se ukáže.
  */
 import { useEffect, useState } from 'react';
-import { Download, Image as ImageIcon, LogOut, RefreshCw } from 'lucide-react';
-import { backend, type ExportData, type PhotoRow } from '../backend';
+import { ClipboardCopy, Dices, Download, Image as ImageIcon, LogOut, RefreshCw } from 'lucide-react';
+import { backend, type EntryRow, type ExportData, type PhotoRow } from '../backend';
 import { ADMIN_EMAILS } from '../config';
 import type { User } from '../types';
 import { Logo } from './Decor';
@@ -26,6 +26,14 @@ function download(name: string, csv: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/** Zamíchání kryptograficky náhodným generátorem (Fisher–Yates), aby bylo losování férové a doložitelné. */
+function secureShuffle<T>(arr: T[]): T[] {
+  const a = [...arr]; const buf = new Uint32Array(1);
+  for (let i = a.length - 1; i > 0; i--) { crypto.getRandomValues(buf); const j = buf[0] % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+interface DrawResult { title: string; at: string; total: number; picks: EntryRow[]; rule: string }
+
 const stamp = () => new Date().toISOString().slice(0, 10);
 const fmt = (iso: string) => (iso ? new Date(iso).toLocaleString('cs-CZ') : '');
 
@@ -36,6 +44,9 @@ export function Admin() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [photos, setPhotos] = useState<PhotoRow[] | null>(null);
+  const [actual, setActual] = useState('');
+  const [draw, setDraw] = useState<DrawResult | null>(null);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     let off: (() => void) | undefined;
@@ -59,6 +70,30 @@ export function Admin() {
   }
 
   const subscribers = data?.contacts.filter((c) => c.newsletter) ?? [];
+  const entriesOf = (day: number) => data?.entries.filter((r) => r.day === day) ?? [];
+
+  /** soutěž 5. 12.: náhodné losování, výherce + 2 náhradníci */
+  function drawRandom() {
+    const list = entriesOf(5);
+    if (!list.length) { setError('V soutěži 5. 12. zatím nejsou žádné přihlášky.'); return; }
+    setError(''); setCopied(false);
+    setDraw({ title: 'Soutěž o poukaz 3 000 Kč (okénko 5. 12.)', at: new Date().toLocaleString('cs-CZ'), total: list.length, picks: secureShuffle(list).slice(0, 3), rule: 'náhodné losování ze všech platných přihlášek' });
+  }
+  /** soutěž 13. 12.: nejbližší tip skutečnému počtu, při shodě dřívější odeslání */
+  function drawNearest() {
+    const n = Number(actual);
+    const list = entriesOf(13).filter((r) => r.answer.trim() !== '' && Number.isFinite(Number(r.answer)));
+    if (!Number.isFinite(n) || actual.trim() === '') { setError('Zadejte skutečný počet (číslo).'); return; }
+    if (!list.length) { setError('V soutěži 13. 12. zatím nejsou žádné tipy.'); return; }
+    setError(''); setCopied(false);
+    const sorted = [...list].sort((a, b) => Math.abs(Number(a.answer) - n) - Math.abs(Number(b.answer) - n) || a.createdAt.localeCompare(b.createdAt));
+    setDraw({ title: 'Soutěž Kolik balíčků jsme odeslali? (okénko 13. 12.)', at: new Date().toLocaleString('cs-CZ'), total: list.length, picks: sorted.slice(0, 3), rule: `nejbližší tip skutečnému počtu ${n}, při shodě dřívější odeslání` });
+  }
+  const protocol = draw ? [
+    draw.title, `Provedeno: ${draw.at}`, `Pravidlo: ${draw.rule}`, `Počet platných účastníků: ${draw.total}`,
+    ...draw.picks.map((r, i) => `${i === 0 ? 'Výherce' : 'Náhradník ' + i}: ${r.contact} (${r.name || 'bez jména'}, účet ${r.email}${r.answer && r.answer !== 'registrace' ? ', tip ' + r.answer : ''}, přihlášeno ${fmt(r.createdAt)})`),
+  ].join('\n') : '';
+  async function copyProtocol() { try { await navigator.clipboard.writeText(protocol); setCopied(true); } catch { setError('Zkopírujte text ručně.'); } }
 
   function dlNewsletter() {
     download(`newsletter-souhlas-${stamp()}.csv`, toCsv(
@@ -135,6 +170,26 @@ export function Admin() {
                     ))}
                   </ul>
                 )
+              )}
+              {data && (
+                <div className="admin-draw">
+                  <h2>Losování a vyhodnocení soutěží</h2>
+                  <p className="muted">Nejdřív po uzávěrce stáhněte aktuální data tlačítkem Obnovit. Výsledek si uložte tlačítkem „Zkopírovat protokol“ (do e-mailu nebo dokumentu), je to doklad o losování.</p>
+                  <div className="admin-actions">
+                    <button className="btn primary" onClick={drawRandom} disabled={busy}><Dices size={16} /> Vylosovat soutěž 5. 12. ({entriesOf(5).length} přihlášek)</button>
+                  </div>
+                  <div className="admin-actions">
+                    <input className="admin-input" type="number" inputMode="numeric" placeholder="Skutečný počet dokončených objednávek k 18. 12." value={actual} onChange={(e) => setActual(e.target.value)} />
+                    <button className="btn primary" onClick={drawNearest} disabled={busy}><Dices size={16} /> Vyhodnotit soutěž 13. 12. ({entriesOf(13).length} tipů)</button>
+                  </div>
+                  <p className="muted">Soutěž 19. 12. (nejlepší geek koutek) nelosujeme: výherce vybere komise z fotek, zobrazíte je tlačítkem „Fotky ze soutěže“.</p>
+                  {draw && (
+                    <div className="draw-result">
+                      <pre>{protocol}</pre>
+                      <button className="btn ghost-dark" onClick={copyProtocol}><ClipboardCopy size={16} /> {copied ? 'Zkopírováno' : 'Zkopírovat protokol'}</button>
+                    </div>
+                  )}
+                </div>
               )}
               <p className="legal">Do newsletteru patří jen soubor „E-maily pro newsletter“ – lidé, kteří souhlas zaškrtli. Ostatní adresy smíte použít jen pro kalendář a kontakt s výherci.</p>
               <button className="link" onClick={() => backend.signOut()}>Odhlásit</button>

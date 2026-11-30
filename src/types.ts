@@ -40,7 +40,7 @@ export interface Door {
   /** text pod seznamem; prázdný řádek = nový odstavec, jednotlivé řádky zůstávají pod sebou */
   more?: string;
   /** slevový kód do košíku e-shopu (bez kódu = tajný kupón, stačí ukázat okénko) */
-  coupon?: { code?: string; value: string; valid: string };
+  coupon?: { code?: string; value: string; /** doplňující podmínky, např. strop hodnoty objednávky */ terms?: string; /** platnost kódu, zobrazí se výrazně */ valid: string };
   game?: Game;
   contest?: Contest;
   url?: string;
