@@ -15,6 +15,8 @@ export interface Backend {
   /** spustí sledování přihlášení; vrací funkci pro odhlášení odběru */
   watch(cb: (u: User | null) => void): Promise<() => void>;
   signInGoogle(newsletter: boolean): Promise<void>;
+  /** pošle přihlašovací odkaz na e-mail (s Firebase); v ukázkovém režimu přihlásí hned */
+  sendEmailLink(email: string, newsletter: boolean): Promise<void>;
   /** jen ukázkový režim bez Firebase: přihlášení e-mailem bez ověření */
   signInEmail(email: string, newsletter: boolean): Promise<void>;
   signOut(): Promise<void>;
@@ -51,6 +53,7 @@ function localBackend(): Backend {
     mode: 'local',
     async watch(cb) { listener = cb; cb(read()); return () => { listener = null; }; },
     async signInGoogle() { throw new Error('Přihlášení přes Google zatím není nastavené.'); },
+    async sendEmailLink(email, newsletter) { await this.signInEmail(email, newsletter); },
     async signInEmail(email, newsletter) {
       const u: User = { uid: 'local:' + email.toLowerCase(), email: email.toLowerCase(), name: null };
       try { localStorage.setItem(LOCAL_USER, JSON.stringify(u)); } catch { /* */ }
@@ -104,6 +107,27 @@ function firebaseBackend(): Backend {
     if (!snap.exists()) await fs.setDoc(ref, { email: u.email, name: u.name, newsletter: false, createdAt: now, lastSeenAt: now, opened: {}, entries: [], ...consent });
     else await fs.updateDoc(ref, { email: u.email, name: u.name, lastSeenAt: now, ...consent });
   }
+  const EMAIL_KEY = 'gh-email-link';
+  /** Otevřel-li uživatel odkaz z e-mailu, dokončí přihlášení (e-mail si pamatujeme z odeslání, jinak se zeptáme). */
+  async function finishEmailLink() {
+    const { a, auth } = await sdk;
+    if (!auth.isSignInWithEmailLink(a, location.href)) return;
+    let email = '';
+    try { email = localStorage.getItem(EMAIL_KEY) || ''; } catch { /* */ }
+    if (!email) email = (window.prompt('Pro dokončení přihlášení potvrďte e-mail, na který jsme poslali odkaz:') || '').trim();
+    if (!email) return;
+    try {
+      const res = await auth.signInWithEmailLink(a, email, location.href);
+      await ensureProfile(toUser(res.user), pendingNewsletter());
+      try { localStorage.removeItem(EMAIL_KEY); localStorage.removeItem(NEWSLETTER_KEY); } catch { /* */ }
+      history.replaceState(null, '', location.origin + location.pathname);   // pryč s kódem z odkazu
+    } catch (e) {
+      const code = (e as { code?: string }).code || '';
+      history.replaceState(null, '', location.origin + location.pathname);
+      window.dispatchEvent(new CustomEvent('gh-auth-error', { detail: code === 'auth/invalid-action-code' || code === 'auth/expired-action-code'
+        ? 'Odkaz už není platný (byl použit nebo vypršel). Pošlete si prosím nový.' : humanError(code) }));
+    }
+  }
   const pendingNewsletter = () => { try { return localStorage.getItem(NEWSLETTER_KEY) === '1'; } catch { return false; } };
 
   return {
@@ -111,6 +135,7 @@ function firebaseBackend(): Backend {
     async watch(cb) {
       const { a, auth } = await sdk;
       // dokončení případného Google redirectu (když prohlížeč blokuje popup)
+      void finishEmailLink();
       auth.getRedirectResult(a).then((r) => r?.user && ensureProfile(toUser(r.user), pendingNewsletter())).catch(() => {});
       return auth.onAuthStateChanged(a, (u) => cb(u ? toUser(u) : null));
     },
@@ -132,7 +157,19 @@ function firebaseBackend(): Backend {
         throw new Error(humanError(code));
       }
     },
-    async signInEmail() { throw new Error('Přihlásit se jde jen přes Google.'); },
+    async signInEmail() { throw new Error('Použijte přihlášení přes Google nebo odkaz z e-mailu.'); },
+    async sendEmailLink(email, newsletter) {
+      const { a, auth } = await sdk;
+      const addr = email.trim().toLowerCase();
+      try {
+        await auth.sendSignInLinkToEmail(a, addr, { url: location.origin + import.meta.env.BASE_URL, handleCodeInApp: true });
+      } catch (e) {
+        const code = (e as { code?: string }).code || '';
+        if (code === 'auth/invalid-email') throw new Error('Zkontrolujte prosím zadaný e-mail.');
+        throw new Error(humanError(code));
+      }
+      try { localStorage.setItem(EMAIL_KEY, addr); localStorage.setItem(NEWSLETTER_KEY, newsletter ? '1' : '0'); } catch { /* */ }
+    },
     async signOut() { const { a, auth } = await sdk; await auth.signOut(a); },
     async load(u, preview) {
       const { db, fs } = await sdk;

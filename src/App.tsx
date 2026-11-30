@@ -80,6 +80,7 @@ export default function App() {
     clearTimeout(toastTimer.current);
     toastTimer.current = setTimeout(() => setToast(''), 4200);
   }, []);
+  useEffect(() => { const h = (e: Event) => notify(String((e as CustomEvent).detail || 'Přihlášení se nepodařilo.')); window.addEventListener('gh-auth-error', h); return () => window.removeEventListener('gh-auth-error', h); }, [notify]);
 
   useEffect(() => {
     let off: (() => void) | undefined;

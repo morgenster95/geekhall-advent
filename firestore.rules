@@ -13,10 +13,13 @@ service cloud.firestore {
         ];
     }
 
+    // Zapisovat smí jen účet s ověřeným e-mailem (Google a odkaz z e-mailu ho mají vždy ověřený). Chrání to před účty
+    // založenými přes veřejné API s cizí adresou.
     // Profil a postup uživatele: každý čte a zapisuje jen svůj dokument, správce čte všechny.
     match /users/{uid} {
       allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
       allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.email_verified == true
         && request.resource.data.keys().hasOnly(['email', 'name', 'newsletter', 'newsletterAt', 'newsletterConsent',
              'newsletterRevokedAt', 'newsletterAsked', 'createdAt', 'lastSeenAt', 'opened', 'openedPreview', 'entries', 'entriesPreview'])
         && request.resource.data.email == request.auth.token.email.lower()
@@ -41,6 +44,7 @@ service cloud.firestore {
     // Soutěžní odpovědi: jen vlastní, jen jednou (bez úprav), max. 1000 znaků, do uzávěrky. Správce čte všechny.
     match /entries/{entryId} {
       allow create: if request.auth != null
+        && request.auth.token.email_verified == true
         && request.resource.data.uid == request.auth.uid
         && entryId.matches(request.auth.uid + '_(nahled_)?[0-9]+')
         && request.resource.data.answer is string
@@ -58,6 +62,7 @@ service cloud.firestore {
     // Fotky rozbitých displejů (soutěž 19): JPEG jako data URL, zapisují se spolu s odpovědí, max. ~900 kB.
     match /photos/{entryId} {
       allow create: if request.auth != null
+        && request.auth.token.email_verified == true
         && request.resource.data.uid == request.auth.uid
         && entryId.matches(request.auth.uid + '_(nahled_)?19')
         && request.resource.data.day == 19

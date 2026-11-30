@@ -731,3 +731,10 @@ html { overflow-x: clip; }
 
 /* hláška v okně, např. že další okénko ještě není odemčené */
 .modal-hint { margin: 14px 0 0; padding: 12px 16px; border-radius: 12px; background: #fff3cd; color: #5b4300; font-weight: 500; }
+
+/* přihlášení e-mailem */
+.login-or { display: flex; align-items: center; gap: 12px; margin: 14px 0; color: var(--ink-soft); font-size: 14px; }
+.login-or::before, .login-or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.login-sent { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 18px; border-radius: 14px; background: #eafaf1; color: #137a3f; }
+.login-sent span { color: var(--navy); }
+.login-sent strong { font-size: 20px; }

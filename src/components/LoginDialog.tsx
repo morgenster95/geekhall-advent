@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Mail, X } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Mail, X } from 'lucide-react';
 import { backend } from '../backend';
 import { NEWSLETTER_CONSENT } from '../config';
 import { PRIVACY_URL } from '../content';
@@ -29,10 +29,11 @@ export function LoginDialog({ open, reason, onClose, onSignedIn }: Props) {
   const [newsletter, setNewsletter] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [sentTo, setSentTo] = useState('');
 
   useEffect(() => {
     const d = ref.current!;
-    if (open && !d.open) { d.showModal(); setError(''); }
+    if (open && !d.open) { d.showModal(); setError(''); setSentTo(''); }
     if (!open && d.open) d.close();
   }, [open]);
 
@@ -45,11 +46,14 @@ export function LoginDialog({ open, reason, onClose, onSignedIn }: Props) {
     finally { setBusy(false); }
   }
 
-  /** jen ukázkový režim bez Firebase */
+  /** s Firebase pošle přihlašovací odkaz na e-mail; v ukázkovém režimu přihlásí hned */
   async function byEmail(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true); setError('');
-    try { await backend.signInEmail(email.trim(), newsletter); onSignedIn(); }
+    try {
+      await backend.sendEmailLink(email.trim(), newsletter);
+      if (fb) setSentTo(email.trim()); else onSignedIn();
+    }
     catch (er) { setError((er as Error).message); }
     finally { setBusy(false); }
   }
@@ -63,19 +67,33 @@ export function LoginDialog({ open, reason, onClose, onSignedIn }: Props) {
         <h2 id="login-title">{reason || 'Přihlaste se a otevírejte okénka'}</h2>
         <p className="login-lead">Otevřená okénka a slevové kódy si pamatujeme za vás, najdete je kdykoli v sekci Moje karty na mobilu i počítači.</p>
 
-        {fb ? (
-          <button className="btn google" onClick={google} disabled={busy}>
-            <GoogleIcon /> {busy ? 'Přihlašuji…' : 'Pokračovat přes Google'}
-          </button>
+        {sentTo ? (
+          <div className="login-sent" role="status">
+            <CheckCircle2 size={34} />
+            <strong>Odkaz je na cestě</strong>
+            <span>Poslali jsme ho na <b>{sentTo}</b>. Otevřete e-mail a klikněte na odkaz, přihlásíte se hned. Nepřišel? Podívejte se do nevyžádané pošty.</span>
+            <button className="link" onClick={() => setSentTo('')}>Zadat jiný e-mail</button>
+          </div>
         ) : (
-          <form onSubmit={byEmail} className="login-form">
-            <label htmlFor="login-email" className="sr-only">E-mail</label>
-            <div className="input-icon">
-              <Mail size={18} />
-              <input id="login-email" type="email" required autoComplete="email" placeholder="vas@email.cz" value={email} onChange={(e) => setEmail(e.target.value)} />
-            </div>
-            <button className="btn primary" disabled={busy}>Vstoupit <ArrowRight size={17} /></button>
-          </form>
+          <>
+            {fb && (
+              <>
+                <button className="btn google" onClick={google} disabled={busy}>
+                  <GoogleIcon /> {busy ? 'Přihlašuji…' : 'Pokračovat přes Google'}
+                </button>
+                <div className="login-or"><span>nebo e-mailem</span></div>
+              </>
+            )}
+            <form onSubmit={byEmail} className="login-form">
+              <label htmlFor="login-email" className="sr-only">E-mail</label>
+              <div className="input-icon">
+                <Mail size={18} />
+                <input id="login-email" type="email" required autoComplete="email" placeholder="vas@email.cz" value={email} onChange={(e) => setEmail(e.target.value)} />
+              </div>
+              <button className="btn primary" disabled={busy}>{fb ? 'Poslat přihlašovací odkaz' : 'Vstoupit'} <ArrowRight size={17} /></button>
+            </form>
+            {fb && <p className="legal">Žádné heslo. Pošleme vám e-mail s odkazem, na který stačí kliknout.</p>}
+          </>
         )}
 
         <label className="check small">
@@ -83,7 +101,7 @@ export function LoginDialog({ open, reason, onClose, onSignedIn }: Props) {
           <span>{NEWSLETTER_CONSENT.text} (Nepovinné.)</span>
         </label>
         {error && <div className="form-error" role="alert">{error}</div>}
-        {!fb && <p className="legal demo">Ukázkový režim: přihlášení bez ověření, postup se ukládá jen v tomto prohlížeči. Na ostrém webu bude jen tlačítko Google.</p>}
+        {!fb && <p className="legal demo">Ukázkový režim: přihlášení bez ověření, postup se ukládá jen v tomto prohlížeči. Na ostrém webu bude Google a přihlášení odkazem z e-mailu.</p>}
         <p className="legal">Přihlášením souhlasíte se zpracováním e-mailu za účelem provozu adventního kalendáře. <a href="#soukromi" onClick={onClose}>Více o soukromí</a> · <a href={PRIVACY_URL} target="_blank" rel="noreferrer">Zásady ochrany osobních údajů</a></p>
       </div>
     </dialog>
