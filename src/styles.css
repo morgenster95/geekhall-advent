@@ -723,3 +723,8 @@ body { overflow-x: clip; }
 .admin-input { flex: 1 1 260px; min-height: 48px; padding: 0 16px; border: 1px solid #b5babe; border-radius: 999px; font: inherit; }
 .draw-result { display: grid; gap: 10px; background: #f9f9f9; border: 1px solid var(--navy); border-radius: 10px; padding: 14px; }
 .draw-result pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: 14px/1.5 Roboto Variable, Roboto, sans-serif; }
+
+/* žádné boční posouvání: záblesk se zobrazuje jen při otevírání, stránka se do šířky neroztahuje */
+.pk-burst { display: none; }
+.card.opening .pk-burst { display: block; }
+html { overflow-x: clip; }
