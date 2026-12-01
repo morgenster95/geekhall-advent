@@ -30,14 +30,30 @@ export function LoginDialog({ open, reason, onClose, onSignedIn }: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [sentTo, setSentTo] = useState('');
+  const [wait, setWait] = useState(0);
 
   useEffect(() => {
     const d = ref.current!;
-    if (open && !d.open) { d.showModal(); setError(''); setSentTo(''); }
+    if (open && !d.open) { d.showModal(); setError(''); setSentTo(''); setWait(0); }
     if (!open && d.open) d.close();
   }, [open]);
 
+  useEffect(() => {
+    if (wait <= 0) return;
+    const id = setTimeout(() => setWait((w) => w - 1), 1000);
+    return () => clearTimeout(id);
+  }, [wait]);
+
   const fb = backend.mode === 'firebase';
+  /** české schránky, kde e-mail z cizích domén často dorazí se zpožděním nebo do nevyžádané pošty */
+  const czMailbox = /@(seznam|email|post|centrum|atlas|volny)\.(cz|sk)$/i.test(sentTo);
+
+  async function resend() {
+    setBusy(true); setError('');
+    try { await backend.sendEmailLink(sentTo, newsletter); setWait(45); }
+    catch (er) { setError((er as Error).message); }
+    finally { setBusy(false); }
+  }
 
   async function google() {
     setBusy(true); setError('');
@@ -52,7 +68,7 @@ export function LoginDialog({ open, reason, onClose, onSignedIn }: Props) {
     setBusy(true); setError('');
     try {
       await backend.sendEmailLink(email.trim(), newsletter);
-      if (fb) setSentTo(email.trim()); else onSignedIn();
+      if (fb) { setSentTo(email.trim()); setWait(45); } else onSignedIn();
     }
     catch (er) { setError((er as Error).message); }
     finally { setBusy(false); }
@@ -71,7 +87,9 @@ export function LoginDialog({ open, reason, onClose, onSignedIn }: Props) {
           <div className="login-sent" role="status">
             <CheckCircle2 size={34} />
             <strong>Odkaz je na cestě</strong>
-            <span>Poslali jsme ho na <b>{sentTo}</b>. Otevřete e-mail a klikněte na odkaz, přihlásíte se hned. Nepřišel? Podívejte se do nevyžádané pošty. Tip: otevřete odkaz ve stejném prohlížeči, ve kterém jste o něj žádali, jinak vás web ještě jednou požádá o e-mail.</span>
+            <span>Poslali jsme ho na <b>{sentTo}</b>. Otevřete e-mail a klikněte na odkaz, přihlásíte se hned. Tip: otevřete odkaz ve stejném prohlížeči, ve kterém jste o něj žádali, jinak vás web ještě jednou požádá o e-mail.</span>
+            <span className="login-help">{czMailbox ? 'U schránek na Seznamu a podobných e-mail někdy dorazí až za několik minut nebo do složky Nevyžádaná pošta (spam). Najdete ho podle předmětu „Přihlášení“. ' : 'Nepřišel? Podívejte se do nevyžádané pošty. '}Pokud nic nedorazí ani po chvíli, pošlete si ho znovu, zkuste jinou adresu, nebo se přihlaste přes Google.</span>
+            <button className="btn ghost-dark" onClick={resend} disabled={busy || wait > 0}>{busy ? 'Odesílám…' : wait > 0 ? `Poslat znovu za ${wait} s` : 'Poslat odkaz znovu'}</button>
             <button className="link" onClick={() => setSentTo('')}>Zadat jiný e-mail</button>
           </div>
         ) : (

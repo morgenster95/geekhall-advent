@@ -738,3 +738,5 @@ html { overflow-x: clip; }
 .login-sent { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 18px; border-radius: 14px; background: #eafaf1; color: #137a3f; }
 .login-sent span { color: var(--navy); }
 .login-sent strong { font-size: 20px; }
+
+.login-help { font-size: 14px; color: var(--ink-soft); }
