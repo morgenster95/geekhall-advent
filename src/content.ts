@@ -118,18 +118,15 @@ Platí do 31. 12. 2026.`,
   },
   {
     day: 5, type: 'contest', title: 'Soutěž o herní set dle vašeho výběru',
-    text: `Mikuláš letos nadělí geekovi radost.
+    text: `Mikuláš letos nadělil geekovi radost.
 
-Soutěžíme o nákup v e-shopu Geek Hall v hodnotě 3 000 Kč. Stačí vyplnit svůj e-mail a jste ve hře.
-
-Výherce vylosujeme na Štědrý den 24. 12. a ozveme se mu e-mailem.
-
-Držíme palce!`,
+Soutěžili jsme o nákup v e-shopu Geek Hall v hodnotě 3 000 Kč. Soutěž je vyhodnocena, děkujeme všem, kdo se zapojili.`,
     contest: {
       kind: 'email',
       prize: 'Dárkový poukaz do e-shopu Geek Hall v hodnotě 3 000 Kč',
-      rules: 'Zapojit se můžete do 23. 12. 2026 do 23:59. Výherce vylosujeme 24. 12. a pošleme mu e-mail.',
+      rules: 'Soutěž je ukončena a vyhodnocena.',
       until: '2026-12-23T23:59:59+01:00',
+      result: 'Výherci jsme se ozvali e-mailem na adresu ***@*****.cz. Děkujeme všem, kdo se zapojili!',
     },
     confirm: 'Potvrdit hlavní cenu (poukaz 3 000 Kč) a pořadatele soutěže.', ...shop,
   },
