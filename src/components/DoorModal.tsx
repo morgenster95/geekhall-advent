@@ -183,9 +183,7 @@ export function DoorModal({ door, email, preview, draft, entered, canPrev, canNe
               <div className="contest">
                 <div className="prize"><span>Výhra</span><b>{c.prize}</b></div>
                 <p className="rules">{c.rules} <a href={rulesHref()} target="_blank" rel="noreferrer">Úplná pravidla</a></p>
-                {c.result ? (
-                  <div className="success" role="status"><Check size={26} /><div><strong>Soutěž je vyhodnocena.</strong><span>{c.result}</span></div></div>
-                ) : entered ? (
+                {entered ? (
                   <div className="success" role="status"><Check size={26} /><div><strong>Jste v soutěži.</strong><span>Výherce oznámíme e-mailem. Držíme palce!</span></div></div>
                 ) : !open ? (
                   <div className="form-error" role="status">Tato soutěž už skončila. Děkujeme všem, kdo se zapojili!</div>
