@@ -22,6 +22,8 @@ export interface Contest {
   /** do kdy se lze zapojit (ISO čas s časovou zónou) */
   until: string;
   placeholder?: string;
+  /** vyhodnocená soutěž: text s výsledkem (nahradí formulář); e-mail výherce jen zakrytý */
+  result?: string;
 }
 
 /** odrážka s volitelnou ukázkovou fotkou */

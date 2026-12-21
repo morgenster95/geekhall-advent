@@ -223,14 +223,13 @@ Platí do 31. 12. 2026.`,
     day: 13, type: 'contest', title: 'Kolik balíčků jsme letos odeslali?',
     text: `Krabice, krabičky a pořádné balíky. Letos jsme jich odeslali opravdu hodně.
 
-Zkuste odhadnout, kolik balíčků jsme v roce 2026 odeslali. Kdo se trefí nejblíž, vyhraje poukaz do e-shopu v hodnotě 1 000 Kč. Počítáme dokončené objednávky k 18. 12. 2026.
-
-Zadejte svůj tip a e-mail. Tipy můžete posílat do pátku 18. 12. Výherce vyhlásíme v pondělí 21. 12. a ozveme se mu e-mailem.`,
+Hádali jste, kolik balíčků jsme v roce 2026 odeslali. Soutěž je ukončena a vyhodnocena, děkujeme všem, kdo se zapojili.`,
     contest: {
       kind: 'number', placeholder: 'Váš tip (celé číslo)',
       prize: 'Dárkový poukaz do e-shopu Geek Hall v hodnotě 1 000 Kč',
-      rules: 'Tipy můžete posílat do 18. 12. 2026 do 23:59. Rozhoduje počet dokončených objednávek v e-shopu k 18. 12. 2026. Vyhrává nejbližší tip, při shodě ten dříve odeslaný. Výherce vyhlásíme 21. 12.',
+      rules: 'Soutěž je ukončena. Rozhodoval počet dokončených objednávek v e-shopu k 18. 12. 2026. Vyhrával nejbližší tip, při shodě ten dříve odeslaný.',
       until: '2026-12-18T23:59:59+01:00',
+      result: 'Skutečný počet odeslaných balíčků: 5\u00a0174. Vyhrává nejbližší tip, při shodě dřívější odeslání. Výherce: n******o@seznam.cz. Gratulujeme!',
     },
   },
   {
