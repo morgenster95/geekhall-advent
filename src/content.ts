@@ -296,16 +296,15 @@ ${CAP} Platí do 31. 12. 2026.`,
   },
   {
     day: 19, type: 'contest', title: 'Soutěž o nejlepší geek koutek',
-    text: `Police plná figurek, herní setup, nebo celá vitrína? Ukažte nám, kde bydlí váš nejoblíbenější kousek.
+    text: `Police plná figurek, herní setup, nebo celá vitrína? Ukázali jste nám, kde bydlí váš nejoblíbenější kousek.
 
-Vyfoťte svůj geek koutek a pošlete nám ho. Majitel toho nejzajímavějšího vyhraje nákup v e-shopu Geek Hall v hodnotě 2 000 Kč.
-
-Fotky můžete posílat do úterý 22. 12., výherce vyhlásíme ve středu 23. 12.`,
+Soutěž o nejlepší geek koutek je ukončena a vyhodnocena, děkujeme všem, kdo poslali fotku.`,
     contest: {
       kind: 'photo',
       prize: 'Dárkový poukaz do e-shopu Geek Hall v hodnotě 2 000 Kč',
-      rules: 'Fotky můžete posílat do 22. 12. 2026 do 23:59. Fotka musí být vlastní a neupravená. Výherce vyhlásíme 23. 12.',
+      rules: 'Soutěž je ukončena. Fotky bylo možné posílat do 22. 12. 2026 do 23:59.',
       until: '2026-12-22T23:59:59+01:00',
+      result: 'Výherce: p******n@azet.sk. Gratulujeme a děkujeme všem za krásné fotky!',
     },
     confirm: 'Potvrdit cenu (poukaz 2 000 Kč) a že pořadatel smí fotky zveřejnit.',
   },
